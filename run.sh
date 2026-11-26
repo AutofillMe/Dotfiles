@@ -113,7 +113,7 @@ nerd_font_install() {
     sudo mv "$HOME"/Downloads/font/*.ttf /usr/share/fonts/nerd-font/
 
     # Set Ghostty font to selected NF
-    sed -i "s/^font-family.*/font-family=\"$myFont\" Nerd Font/" "$HOME"/.dotfiles/.config/ghostty/config
+    sed -i "s/^font-family.*/font-family = $myFont Nerd Font/" "$HOME"/.dotfiles/.config/ghostty/config
 
     # Cleanup
     rm -vf "$HOME"/Downloads/font.zip

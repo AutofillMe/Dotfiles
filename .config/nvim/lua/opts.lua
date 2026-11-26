@@ -5,6 +5,7 @@ vim.g.have_nerd_font = true
 
 -- Line numbers
 vim.opt.number = true
+vim.opt.relativenumber = true
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
 vim.opt.colorcolumn = "120"

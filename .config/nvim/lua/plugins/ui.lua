@@ -17,6 +17,7 @@ require("nvim-tree").setup {
     },
     renderer = {
         root_folder_label = false,
+        symlink_destination = false,
         highlight_git = "all",
         indent_markers = { enable = true },
         icons = {
