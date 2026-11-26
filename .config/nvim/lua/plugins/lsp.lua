@@ -62,11 +62,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         --
         -- This may be unwanted, since they displace some of your code
         if client and client:supports_method("textDocument/inlayHint", event.buf) then
-            map(
-                "<leader>th",
-                function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end,
-                "[T]oggle Inlay [H]ints"
-            )
+            map("<leader>th", function()
+                vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
+            end, "[T]oggle Inlay [H]ints")
         end
     end,
 })
@@ -123,8 +121,8 @@ local servers = {
                     -- NOTE: this is a lot slower and will cause issues when working on your own configuration.
                     --  See https://github.com/neovim/nvim-lspconfig/issues/3189
                     library = vim.tbl_filter(function(d)
-                        return not d:match(vim.fn.stdpath('config') .. '/?a?f?t?e?r?')
-                    end, vim.api.nvim_get_runtime_file('', true)),
+                        return not d:match(vim.fn.stdpath "config" .. "/?a?f?t?e?r?")
+                    end, vim.api.nvim_get_runtime_file("", true)),
                 },
             })
         end,

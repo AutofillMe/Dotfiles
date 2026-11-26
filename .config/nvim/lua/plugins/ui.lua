@@ -109,7 +109,7 @@ require("lualine").setup {
         "aerial",
         "man",
         "mason",
-    }
+    },
 }
 
 -- Harpoon (maybe later?)

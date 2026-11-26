@@ -1,5 +1,5 @@
 local add = function(plugin)
-    vim.pack.add({ 'https://github.com/' .. plugin }, { confirm = false })
+    vim.pack.add({ "https://github.com/" .. plugin }, { confirm = false })
 end
 
 -- Tabout w/ neotab
@@ -39,18 +39,8 @@ require("todo-comments").setup { signs = false }
 
 -- Live Server
 add "barrettruth/live-server.nvim"
-vim.keymap.set(
-    "n",
-    "<leader>lss",
-    "<cmd>LiveServerStart %<CR>",
-    { silent = true, desc = "[L]ive [S]erver Start" }
-)
-vim.keymap.set(
-    "n",
-    "<leader>lst",
-    "<cmd>LiveServerStop %<CR>",
-    { silent = true, desc = "[L]ive [S]erver Stop" }
-)
+vim.keymap.set("n", "<leader>lss", "<cmd>LiveServerStart %<CR>", { silent = true, desc = "[L]ive [S]erver Start" })
+vim.keymap.set("n", "<leader>lst", "<cmd>LiveServerStop %<CR>", { silent = true, desc = "[L]ive [S]erver Stop" })
 
 -- Generate Annotations
 add "danymat/neogen"

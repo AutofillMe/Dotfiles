@@ -23,7 +23,7 @@ vim.opt.breakindent = true
 vim.opt.clipboard = "unnamedplus"
 
 -- File Handling
-local undodir = vim.fn.stdpath("state") .. "/undo"
+local undodir = vim.fn.stdpath "state" .. "/undo"
 vim.opt.undofile = true
 vim.opt.undodir = undodir
 vim.fn.mkdir(undodir, "p")
