@@ -7,6 +7,7 @@ add {
     "https://github.com/nvim-telescope/telescope.nvim",
     "https://github.com/nvim-telescope/telescope-ui-select.nvim",
     "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
+    "https://github.com/nvim-telescope/telescope-frecency.nvim",
     "https://github.com/stevearc/aerial.nvim",
 }
 
@@ -23,6 +24,7 @@ require("telescope").setup {
 pcall(require("telescope").load_extension, "fzf")
 pcall(require("telescope").load_extension, "ui-select")
 pcall(require("telescope").load_extension, "aerial")
+pcall(require("telescope").load_extension, "frecency")
 vim.keymap.set("n", "<leader>ff", function()
     require("telescope.builtin").find_files()
 end, { desc = "Telescope [F]ind [F]iles" })
@@ -35,3 +37,9 @@ end, { desc = "Telescope [F]ind [A]ll Files" })
 vim.keymap.set("n", "<leader>fo", function()
     require("telescope").extensions.aerial.aerial()
 end, { desc = "Telescope [F]ind Code [O]utline" })
+vim.keymap.set("n", "<leader>fr", function()
+    require("telescope").extensions.frecency.frecency {
+        workspace = "CWD",
+        path_display = { "filename_first" },
+    }
+end, { desc = "Telescope [F]ind [R]ecent" })

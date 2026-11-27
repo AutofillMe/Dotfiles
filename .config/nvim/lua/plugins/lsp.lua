@@ -2,8 +2,23 @@ local add = function(plugin)
     vim.pack.add(plugin, { confirm = false })
 end
 
+-- Fidget
 add { "https://github.com/j-hui/fidget.nvim" }
 require("fidget").setup {}
+
+-- Tiny Code Actions
+add { "https://github.com/rachartier/tiny-code-action.nvim" }
+require("tiny-code-action").setup {
+    picker = {
+        "telescope",
+        opts = {
+            layout_strategy = "horizontal",
+        },
+    },
+}
+vim.keymap.set({ "n", "x" }, "<leader>ca", function()
+    require("tiny-code-action").code_action {}
+end, { desc = "[C]ode [A]ction" })
 
 --  This function gets run when an LSP attaches to a particular buffer.
 --    That is to say, every time a new file is opened that is associated with

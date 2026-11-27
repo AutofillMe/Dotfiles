@@ -48,3 +48,7 @@ require("neogen").setup {}
 vim.keymap.set("n", "<Leader>nf", function()
     require("neogen").generate()
 end, { desc = "Generate docstring" })
+
+-- Something Pretty
+add "mawkler/modicator.nvim"
+require("modicator").setup()
