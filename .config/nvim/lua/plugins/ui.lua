@@ -12,8 +12,9 @@ require("nvim-tree").setup {
         enable = true,
     },
     view = {
-        width = 30,
+        width = 40,
         preserve_window_proportions = true,
+        side = "right",
     },
     renderer = {
         root_folder_label = false,

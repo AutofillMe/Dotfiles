@@ -52,3 +52,11 @@ end, { desc = "Generate docstring" })
 -- Something Pretty
 add "mawkler/modicator.nvim"
 require("modicator").setup()
+
+-- Better folds
+add "chrisgrieser/nvim-origami"
+require("origami").setup {
+    autofold = {
+        enabled = false,
+    },
+}
