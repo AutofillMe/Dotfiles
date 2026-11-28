@@ -68,16 +68,6 @@ vim.keymap.set("n", "<leader>x", function()
     end
 end, { desc = "Close Window" })
 
--- which-key
-add { "https://github.com/folke/which-key.nvim" }
-require("which-key").setup {
-    delay = 0,
-    icons = {
-        mappings = vim.g.have_nerd_font,
-    },
-}
-vim.keymap.set("n", "<leader>wk", vim.cmd.WhichKey, { desc = "[w]hich-[k]ey all keymaps" })
-
 -- Theme
 add { { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } }
 require("catppuccin").setup {

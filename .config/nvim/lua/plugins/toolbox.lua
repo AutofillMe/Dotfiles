@@ -60,3 +60,22 @@ require("origami").setup {
         enabled = false,
     },
 }
+
+-- which-key
+add "folke/which-key.nvim"
+require("which-key").setup {
+    delay = 0,
+    icons = {
+        mappings = vim.g.have_nerd_font,
+    },
+}
+vim.keymap.set("n", "<leader>wk", vim.cmd.WhichKey, { desc = "[w]hich-[k]ey all keymaps" })
+
+-- gitsigns
+add "lewis6991/gitsigns.nvim"
+require("gitsigns").setup {
+    current_line_blame_opts = {
+        delay = 2000,
+        ignore_whitespace = true,
+    },
+}
