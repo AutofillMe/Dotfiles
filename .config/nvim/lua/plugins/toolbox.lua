@@ -74,8 +74,9 @@ vim.keymap.set("n", "<leader>wk", vim.cmd.WhichKey, { desc = "[w]hich-[k]ey all 
 -- gitsigns
 add "lewis6991/gitsigns.nvim"
 require("gitsigns").setup {
+    current_line_blame = true,
     current_line_blame_opts = {
-        delay = 2000,
-        ignore_whitespace = true,
+        delay = 1000,
+        ignore_whitespace = false,
     },
 }
