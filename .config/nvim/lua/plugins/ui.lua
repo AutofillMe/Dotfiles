@@ -119,6 +119,18 @@ require("lualine").setup {
     },
 }
 
+-- Twilight
+add { "https://github.com/folke/twilight.nvim" }
+require("twilight").setup {
+    dimming = {
+        alpha = 0.5,
+    },
+    context = 5,
+}
+vim.keymap.set("n", "<leader>tw", function()
+  require("twilight").toggle()
+end, { desc = "[T]oggle T[w]ilight" })
+
 -- Harpoon (maybe later?)
 -- vim.pack.add {
 --     "https://github.com/nvim-lua/plenary.nvim",
