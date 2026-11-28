@@ -64,7 +64,7 @@ require("origami").setup {
 -- which-key
 add "folke/which-key.nvim"
 require("which-key").setup {
-    delay = 0,
+    delay = 500,
     icons = {
         mappings = vim.g.have_nerd_font,
     },
