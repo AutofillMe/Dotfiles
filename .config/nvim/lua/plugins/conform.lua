@@ -8,8 +8,13 @@ require("conform").setup {
         lua = { "stylua" },
         python = { "ruff_organize_imports", "ruff_format" },
         json = { "jq" },
+        c = { "clang_format" },
+        cpp = { "clang_format" },
     },
 }
 vim.keymap.set({ "n", "v" }, "<leader>fm", function()
-    require("conform").format { async = true, lsp_format = "fallback" }
+    require("conform").format {
+        async = true,
+        lsp_format = "fallback",
+    }
 end, { desc = "Conform Format buffer" })

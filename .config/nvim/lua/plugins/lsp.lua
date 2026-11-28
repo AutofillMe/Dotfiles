@@ -78,7 +78,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         -- This may be unwanted, since they displace some of your code
         if client and client:supports_method("textDocument/inlayHint", event.buf) then
             map("<leader>th", function()
-                vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
+                local enabled = vim.lsp.inlay_hint.is_enabled {
+                    bufnr = event.buf,
+                }
+
+                vim.lsp.inlay_hint.enable(not enabled, {
+                    bufnr = event.buf,
+                })
             end, "[T]oggle Inlay [H]ints")
         end
     end,
@@ -108,13 +114,10 @@ local servers = {
         },
     },
     jq = {},
-    stylua = {}, -- Used to format Lua code
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
         on_init = function(client)
-            client.server_capabilities.documentFormattingProvider = false -- Disable formatting (formatting is done by stylua)
-
             if client.workspace_folders then
                 local path = client.workspace_folders[1].name
                 if
@@ -135,8 +138,8 @@ local servers = {
                     checkThirdParty = false,
                     -- NOTE: this is a lot slower and will cause issues when working on your own configuration.
                     --  See https://github.com/neovim/nvim-lspconfig/issues/3189
-                    library = vim.tbl_filter(function(d)
-                        return not d:match(vim.fn.stdpath "config" .. "/?a?f?t?e?r?")
+                    library = vim.tbl_filter(function(path)
+                        return not path:match(vim.pesc(vim.fn.stdpath "config") .. "/after")
                     end, vim.api.nvim_get_runtime_file("", true)),
                 },
             })
@@ -147,6 +150,10 @@ local servers = {
             },
         },
     },
+}
+
+local tools = {
+    "stylua",
 }
 
 add {
@@ -161,12 +168,12 @@ require("mason-lspconfig").setup {
     automatic_enable = false,
 }
 
-local ensure_installed = vim.tbl_keys(servers or {})
-vim.list_extend(ensure_installed, {
-    -- You can add other tools here that you want Mason to install
-})
+local ensure_installed = vim.tbl_keys(servers)
+vim.list_extend(ensure_installed, tools)
 
-require("mason-tool-installer").setup { ensure_installed = ensure_installed }
+require("mason-tool-installer").setup {
+    ensure_installed = ensure_installed,
+}
 
 for name, server in pairs(servers) do
     vim.lsp.config(name, server)
