@@ -12,6 +12,7 @@ require("luasnip.loaders.from_vscode").lazy_load {
     },
 }
 
+add { "https://github.com/saghen/blink.lib" }
 add { { src = "https://github.com/saghen/blink.cmp", version = vim.version.range "1.*" } }
 require("blink.cmp").setup {
     keymap = {
@@ -25,7 +26,6 @@ require("blink.cmp").setup {
 
     completion = {
         -- By default, you may press `<c-space>` to show the documentation.
-        -- Optionally, set `auto_show = true` to show the documentation after a delay.
         documentation = { auto_show = false, auto_show_delay_ms = 500 },
     },
 
@@ -37,5 +37,3 @@ require("blink.cmp").setup {
     fuzzy = { implementation = "prefer_rust" },
     signature = { enabled = true },
 }
-
-add { "https://github.com/saghen/blink.lib" }

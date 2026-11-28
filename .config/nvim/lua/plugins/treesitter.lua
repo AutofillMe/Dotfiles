@@ -69,16 +69,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Text Objects
 add { "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" }
-require("nvim-treesitter-textobjects").setup {
-    select = {
-        enable = true,
-        lookahead = false,
-        keymaps = {
-            ["af"] = "@function.outer",
-            ["if"] = "@function.inner",
-        },
-    },
-}
+require("nvim-treesitter-textobjects").setup {}
 
 -- Treesitter Context
 add { "https://github.com/nvim-treesitter/nvim-treesitter-context" }

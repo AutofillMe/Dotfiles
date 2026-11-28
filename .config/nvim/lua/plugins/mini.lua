@@ -9,6 +9,16 @@ if vim.g.have_nerd_font then
     MiniIcons.mock_nvim_web_devicons()
 end
 require("mini.ai").setup {
+    custom_textobjects = {
+        f = require("mini.ai").gen_spec.treesitter {
+            a = "@function.outer",
+            i = "@function.inner",
+        },
+        o = require("mini.ai").gen_spec.treesitter {
+            a = { "@conditional.outer", "@loop.outer" },
+            i = { "@conditional.inner", "@loop.inner" },
+        },
+    },
     mappings = {
         around_next = "aa",
         inside_next = "ii",
