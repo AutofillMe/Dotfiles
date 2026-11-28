@@ -14,9 +14,25 @@ add {
 require("aerial").setup {}
 -- See `:help telescope` and `:help telescope.setup()`
 require("telescope").setup {
+    defaults = {
+        file_ignore_patterns = {
+            "%.git/",
+            "node_modules/",
+            "%.venv/",
+            "__pycache__/",
+            "build/",
+            "dist/",
+        },
+    },
     extensions = {
         ["ui-select"] = { require("telescope.themes").get_dropdown() },
         aerial = {},
+        fzf = {
+            fuzzy = true,
+            override_generic_sorter = true,
+            override_file_sorter = true,
+            case_mode = "smart_case",
+        },
     },
 }
 
@@ -29,10 +45,17 @@ vim.keymap.set("n", "<leader>ff", function()
     require("telescope.builtin").find_files()
 end, { desc = "Telescope [F]ind [F]iles" })
 vim.keymap.set("n", "<leader>fn", function()
-    require("telescope.builtin").find_files { cwd = vim.fn.stdpath "config", follow = true }
+    require("telescope.builtin").find_files {
+        cwd = vim.fn.stdpath "config",
+        follow = true,
+    }
 end, { desc = "Telescope [F]ind [N]eovim Files" })
 vim.keymap.set("n", "<leader>fa", function()
-    require("telescope.builtin").find_files { follow = true, no_ignore = true, hidden = true }
+    require("telescope.builtin").find_files {
+        follow = true,
+        no_ignore = true,
+        hidden = true,
+    }
 end, { desc = "Telescope [F]ind [A]ll Files" })
 vim.keymap.set("n", "<leader>fo", function()
     require("telescope").extensions.aerial.aerial()

@@ -17,4 +17,4 @@ vim.keymap.set({ "n", "v" }, "<leader>fm", function()
         async = true,
         lsp_format = "fallback",
     }
-end, { desc = "Conform Format buffer" })
+end, { desc = "Conform [F]or[m]at buffer" })
