@@ -48,6 +48,7 @@ vim.opt.listchars = {
 }
 vim.opt.fillchars = { eob = " " }
 vim.opt.wrap = false
+vim.opt.winborder = "rounded"
 
 -- Scrolling
 vim.opt.scrolloff = 8
