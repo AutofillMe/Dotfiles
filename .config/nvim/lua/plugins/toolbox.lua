@@ -9,9 +9,8 @@ require("neotab").setup()
 
 -- Pretty little command line popup
 add "rachartier/tiny-cmdline.nvim"
-require("vim._core.ui2").enable {}
-
 vim.o.cmdheight = 0
+require("vim._core.ui2").enable {}
 
 ---@diagnostic disable-next-line: missing-fields
 require("tiny-cmdline").setup {

@@ -27,5 +27,9 @@ require("mini.ai").setup {
 }
 require("mini.surround").setup()
 require("mini.pairs").setup()
-require("mini.cmdline").setup()
+require("mini.cmdline").setup {
+    autocomplete = {
+        enable = false,
+    },
+}
 require("mini.starter").setup()
