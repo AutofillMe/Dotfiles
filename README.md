@@ -1,5 +1,5 @@
 # Dotfiles
-Stores dotfiles for use with GNU stow on Fedora 44 KDE
+Stores dotfiles for use with GNU stow on Fedora 45 KDE
 
 > [!Caution]
 > This is built for use in Fedora (dnf) based distros and has configs specific to Fedora.  I cannot guaruntee that it will work on any other distro, or even newer versions of Fedora.
@@ -43,7 +43,7 @@ git clone https://github.com/AutofillMe/Dotfiles.git ~/.dotfiles
 - [ ] Download & Install Posy Cursor
 - [ ] Download & Install WatchDogs Splash
 - [ ] Download & Install Where is my SDDM
-- [ ] Breeze Dark Theme
+- [x] Breeze Dark Theme
 - [ ] Add kzones
 
 # AI Use
