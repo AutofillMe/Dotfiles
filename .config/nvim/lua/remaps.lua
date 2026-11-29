@@ -1,6 +1,9 @@
 vim.keymap.set("n", ";", ":")
 
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear all highlights" })
+vim.keymap.set("n", "<Esc>", function()
+    vim.cmd "nohlsearch"
+    vim.fn.setreg("/", "")
+end, { desc = "Clear all highlights" })
 
 -- General Navigation
 vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Switch window left" })
@@ -38,7 +41,7 @@ vim.keymap.set("n", "N", "Nzzzv", { desc = "Search stay centered previous" })
 vim.keymap.set("n", "Y", "y$", { desc = "Yank to end of line" })
 
 -- Paste without replace
-vim.keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste without replace" })
+vim.keymap.set("x", "p", [["_dP]], { desc = "Paste without replace" })
 
 -- Disable select mode
 vim.keymap.set({ "n", "v" }, "gh", "<nop>")
