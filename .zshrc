@@ -13,6 +13,7 @@ export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR"/npm
 # Personal Exports
 export MANPAGER='nvim +Man!'
 export EDITOR='nvim'
+export VISUAL='nvim'
 
 # Rust Stuff
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
