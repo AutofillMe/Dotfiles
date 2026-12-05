@@ -5,23 +5,25 @@
 #----------------------------------------------------------
 
 run_version() {
-    echo "run.sh version 1.1"
+    echo "run.sh version 1.2"
 }
 
 confirm() {
+    local answer
     printf "%s" "${1:-Are you sure? [Y/N]} "
-    read -r ans
-    [[ "$ans" =~ ^([yY][eE][sS]|[yY])$ ]]
+    read -r answer
+    [[ "$answer" =~ ^([yY][eE][sS]|[yY])$ ]]
 }
 
 checkpoint() {
+    local answer
     while true; do
         printf "%s [y/n]: " "$1"
-        read -r ans
-        case $ans in
-            [Yy]*) break ;;
+        read -r answer || return 1
+        case $answer in
+            [Yy]*) return 0 ;;
             [Nn]*) exit 1 ;;
-            *) echo "Please answer Y for Yes or N for No" ;;
+            *) echo "Please answer Y/y for Yes or N/n for No" >&2 ;;
         esac
     done
 }
@@ -250,5 +252,4 @@ post_install() {
 
     # Remove useless configs
     rm ~/.config/konsolerc
-    rm ~/.config/konsolesshconfig
 }
