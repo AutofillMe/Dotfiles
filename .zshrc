@@ -5,10 +5,16 @@ export XDG_CACHE_HOME="$HOME"/.cache
 export XDG_STATE_HOME="$HOME"/.local/state
 export XDG_RUNTIME_DIR=/run/user/"$(id -u)"
 
+# PATH Management
+typeset -U path PATH
+
 # NPM Exports
 export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME"/npm/config/npm-init.js
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME"/npm
 export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR"/npm
+mkdir -p "$XDG_CONFIG_HOME/npm/config"
+mkdir -p "$NPM_CONFIG_CACHE"
+mkdir -p "$NPM_CONFIG_TMP"
 
 # Personal Exports
 export MANPAGER="nvim +Man!"
@@ -18,6 +24,7 @@ export VISUAL="nvim"
 # Rust Stuff
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
 export CARGO_HOME="$XDG_DATA_HOME"/cargo
+export PATH="$CARGO_HOME/bin:$PATH"
 
 # xdg-ninja fixes
 if [[ ! -d $XDG_CONFIG_HOME/gtk-2.0/gtkrc ]]; then
@@ -49,10 +56,10 @@ source "${ZINIT_HOME}/zinit.zsh"
 zinit ice depth=1; zinit light romkatv/powerlevel10k
 
 # Add in zsh plugins
-zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
+zinit light zsh-users/zsh-syntax-highlighting
 
 # Add in snippets
 zinit snippet OMZP::command-not-found
@@ -80,17 +87,16 @@ bindkey '^[[A' history-search-backward
 bindkey '^[[B' history-search-forward
 
 # History
+HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=10000
-HISTFILE="$HOME"/.zsh_history
-SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_space
-setopt hist_ignore_all_dups
-setopt hist_save_no_dups
-setopt hist_ignore_dups
-setopt hist_find_no_dups
+SAVEHIST=10000
+
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_SPACE
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt HIST_FIND_NO_DUPS
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
@@ -104,5 +110,5 @@ eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
 
 # Source my Aliases and Functions
-source ${XDG_CONFIG_HOME}/crilp/.functions
-source ${XDG_CONFIG_HOME}/crilp/.aliases
+source "$XDG_CONFIG_HOME/crilp/.functions"
+source "$XDG_CONFIG_HOME/crilp/.aliases"
