@@ -3,7 +3,7 @@ export XDG_CONFIG_HOME="$HOME"/.config
 export XDG_DATA_HOME="$HOME"/.local/share
 export XDG_CACHE_HOME="$HOME"/.cache
 export XDG_STATE_HOME="$HOME"/.local/state
-export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+export XDG_RUNTIME_DIR=/run/user/"$(id -u)"
 
 # NPM Exports
 export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME"/npm/config/npm-init.js
@@ -11,9 +11,9 @@ export NPM_CONFIG_CACHE="$XDG_CACHE_HOME"/npm
 export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR"/npm
 
 # Personal Exports
-export MANPAGER='nvim +Man!'
-export EDITOR='nvim'
-export VISUAL='nvim'
+export MANPAGER="nvim +Man!"
+export EDITOR="nvim"
+export VISUAL="nvim"
 
 # Rust Stuff
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
