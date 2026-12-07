@@ -12,7 +12,12 @@ require("tiny-code-action").setup {
     picker = {
         "telescope",
         opts = {
-            layout_strategy = "horizontal",
+            layout_strategy = "vertical",
+            ayout_config = {
+                vertical = {
+                    preview_height = 0.5,
+                },
+            },
         },
     },
 }
