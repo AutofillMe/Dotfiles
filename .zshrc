@@ -1,9 +1,9 @@
 # XDG Exports
-export XDG_CONFIG_HOME="$HOME"/.config
-export XDG_DATA_HOME="$HOME"/.local/share
-export XDG_CACHE_HOME="$HOME"/.cache
-export XDG_STATE_HOME="$HOME"/.local/state
-export XDG_RUNTIME_DIR=/run/user/"$(id -u)"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+[[ -d "$XDG_STATE_HOME/zsh" ]] || mkdir -p "$XDG_STATE_HOME/zsh"
 
 # PATH Management
 typeset -U path PATH
@@ -12,9 +12,6 @@ typeset -U path PATH
 export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME"/npm/config/npm-init.js
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME"/npm
 export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR"/npm
-mkdir -p "$XDG_CONFIG_HOME/npm/config"
-mkdir -p "$NPM_CONFIG_CACHE"
-mkdir -p "$NPM_CONFIG_TMP"
 
 # Personal Exports
 export MANPAGER="nvim +Man!"
@@ -91,7 +88,6 @@ HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=10000
 SAVEHIST=10000
 
-setopt APPEND_HISTORY
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_SPACE
 setopt HIST_IGNORE_ALL_DUPS
