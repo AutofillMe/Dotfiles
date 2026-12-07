@@ -44,9 +44,9 @@ vim.keymap.set("n", "<leader>lst", "<cmd>LiveServerStop %<CR>", { silent = true,
 -- Generate Annotations
 add "danymat/neogen"
 require("neogen").setup {}
-vim.keymap.set("n", "<Leader>nf", function()
+vim.keymap.set("n", "<Leader>rd", function()
     require("neogen").generate()
-end, { desc = "Generate docstring" })
+end, { desc = "Generate [D]ocstring" })
 
 -- Something Pretty
 add "mawkler/modicator.nvim"
@@ -77,7 +77,7 @@ require("which-key").setup {
         { "<leader>r", group = "c[r]ilp Tools" },
     },
 }
-vim.keymap.set("n", "<leader>wk", vim.cmd.WhichKey, { desc = "[w]hich-[k]ey all keymaps" })
+vim.keymap.set("n", "<leader>rw", vim.cmd.WhichKey, { desc = "[W]hichkey all keymaps" })
 
 -- gitsigns
 add "lewis6991/gitsigns.nvim"
