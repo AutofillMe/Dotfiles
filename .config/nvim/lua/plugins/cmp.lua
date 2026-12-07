@@ -35,5 +35,11 @@ require("blink.cmp").setup {
 
     snippets = { preset = "luasnip" },
     fuzzy = { implementation = "prefer_rust" },
-    signature = { enabled = true },
+    signature = {
+        enabled = true,
+        trigger = {
+            show_on_trigger_character = false,
+            show_on_insert_on_trigger_character = false,
+        },
+    },
 }
