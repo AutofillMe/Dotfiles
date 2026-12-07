@@ -10,12 +10,16 @@ require("neotab").setup {}
 add "rachartier/tiny-cmdline.nvim"
 vim.o.cmdheight = 0
 require("vim._core.ui2").enable {}
+
+---@diagnostic disable-next-line: missing-fields
 require("tiny-cmdline").setup {
     on_reposition = require("tiny-cmdline").adapters.blink,
+    ---@diagnostic disable-next-line: missing-fields
     width = {
         value = "70%", -- "N%" = fraction of editor columns, integer = absolute columns
     },
 }
+
 
 -- Treesj
 add "wansmer/treesj"
@@ -64,7 +68,6 @@ require("which-key").setup {
         mappings = vim.g.have_nerd_font,
     },
     spec = {
-        -- { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
         { "<leader>t", group = "[T]oggle" },
         { "gr", group = "LSP Actions", mode = { "n" } },
         { "<leader>f", group = "Telescope [F]ind" },
