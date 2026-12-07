@@ -62,7 +62,7 @@ vim.keymap.set("n", "<leader>fo", function()
     require("telescope").extensions.aerial.aerial()
 end, { desc = "[F]ind Code [O]utline" })
 vim.keymap.set("n", "<leader>fr", function()
-    rrequire("telescope").extensions.frecency.frecency {
+    require("telescope").extensions.frecency.frecency {
         workspace = "CWD",
         path_display = { "filename_first" },
     }
