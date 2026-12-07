@@ -12,9 +12,9 @@ require("conform").setup {
         cpp = { "clang_format" },
     },
 }
-vim.keymap.set({ "n", "v" }, "<leader>fm", function()
+vim.keymap.set({ "n", "v" }, "<leader>bf", function()
     require("conform").format {
         async = true,
         lsp_format = "fallback",
     }
-end, { desc = "Conform [F]or[m]at buffer" })
+end, { desc = "Conform [B]uffer [F]ormat" })
