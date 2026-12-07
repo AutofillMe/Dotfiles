@@ -4,18 +4,14 @@ end
 
 -- Tabout w/ neotab
 add "kawre/neotab.nvim"
----@diagnostic disable-next-line: missing-parameter
-require("neotab").setup()
+require("neotab").setup {}
 
 -- Pretty little command line popup
 add "rachartier/tiny-cmdline.nvim"
 vim.o.cmdheight = 0
 require("vim._core.ui2").enable {}
-
----@diagnostic disable-next-line: missing-fields
 require("tiny-cmdline").setup {
     on_reposition = require("tiny-cmdline").adapters.blink,
-    ---@diagnostic disable-next-line: missing-fields
     width = {
         value = "70%", -- "N%" = fraction of editor columns, integer = absolute columns
     },
@@ -91,3 +87,7 @@ require("gitsigns").setup {
 vim.keymap.set("n", "<leader>tb", function()
     require("gitsigns").toggle_current_line_blame()
 end, { desc = "[T]oggle Line [B]lame" })
+
+-- Highlight colors
+add "brenoprata10/nvim-highlight-colors"
+require("nvim-highlight-colors").setup {}
