@@ -67,6 +67,15 @@ require("which-key").setup {
     icons = {
         mappings = vim.g.have_nerd_font,
     },
+    spec = {
+        -- { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
+        { "<leader>t", group = "[T]oggle" },
+        { "gr", group = "LSP Actions", mode = { "n" } },
+        { "<leader>f", group = "Telescope [F]ind" },
+        { "<leader>b", group = "[B]uffer" },
+        { "<leader>l", group = "[L]ive Server" },
+        { "<leader>r", group = "c[r]ilp Tools" },
+    },
 }
 vim.keymap.set("n", "<leader>wk", vim.cmd.WhichKey, { desc = "[w]hich-[k]ey all keymaps" })
 
