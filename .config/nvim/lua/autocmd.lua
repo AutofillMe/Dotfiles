@@ -1,3 +1,4 @@
+-- Quick vim.pack.update command
 vim.api.nvim_create_user_command("PackUpdate", function(opts)
     if opts.args == "" then
         vim.pack.update()
@@ -14,9 +15,22 @@ end, {
     desc = "Update all plugins or a specific plugin",
 })
 
+-- Rember where I was last in a file
+vim.api.nvim_create_autocmd("BufReadPost", {
+  desc = "Open file at the last position it was edited earlier",
+  pattern = "*",
+  callback = function()
+    local mark = vim.api.nvim_buf_get_mark(0, '"')
+    local lcount = vim.api.nvim_buf_line_count(0)
+    if mark[1] > 0 and mark[1] <= lcount then
+      pcall(vim.api.nvim_win_set_cursor, 0, mark)
+    end
+  end,
+})
+
+-- Pretty yank thanks to Kickstart.nvim
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
-    group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
     callback = function()
         vim.hl.on_yank()
     end,
