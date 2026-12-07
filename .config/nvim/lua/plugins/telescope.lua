@@ -1,16 +1,3 @@
-local add = function(plugin)
-    vim.pack.add(plugin, { confirm = false })
-end
-
-add {
-    "https://github.com/nvim-lua/plenary.nvim",
-    "https://github.com/nvim-telescope/telescope.nvim",
-    "https://github.com/nvim-telescope/telescope-ui-select.nvim",
-    "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
-    "https://github.com/nvim-telescope/telescope-frecency.nvim",
-    "https://github.com/stevearc/aerial.nvim",
-}
-
 require("aerial").setup {}
 -- See `:help telescope` and `:help telescope.setup()`
 require("telescope").setup {

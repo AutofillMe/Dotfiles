@@ -1,13 +1,7 @@
-local add = function(plugin)
-    vim.pack.add({ "https://github.com/" .. plugin }, { confirm = false })
-end
-
 -- Tabout w/ neotab
-add "kawre/neotab.nvim"
 require("neotab").setup {}
 
 -- Pretty little command line popup
-add "rachartier/tiny-cmdline.nvim"
 vim.o.cmdheight = 0
 require("vim._core.ui2").enable {}
 
@@ -22,38 +16,31 @@ require("tiny-cmdline").setup {
 
 
 -- Treesj
-add "wansmer/treesj"
 require("treesj").setup {
     use_default_keymaps = false,
 }
 vim.keymap.set("n", "<leader>m", require("treesj").toggle, { desc = "Toggle treesj" })
 
 -- Indent markers
-add "lukas-reineke/indent-blankline.nvim"
 require("ibl").setup()
 
 -- Todo comments
-add "folke/todo-comments.nvim"
 require("todo-comments").setup { signs = false }
 
 -- Live Server
-add "barrettruth/live-server.nvim"
 vim.keymap.set("n", "<leader>lss", "<cmd>LiveServerStart %<CR>", { silent = true, desc = "[L]ive [S]erver Start" })
 vim.keymap.set("n", "<leader>lst", "<cmd>LiveServerStop %<CR>", { silent = true, desc = "[L]ive [S]erver Stop" })
 
 -- Generate Annotations
-add "danymat/neogen"
 require("neogen").setup {}
 vim.keymap.set("n", "<Leader>rd", function()
     require("neogen").generate()
 end, { desc = "Generate [D]ocstring" })
 
 -- Something Pretty
-add "mawkler/modicator.nvim"
 require("modicator").setup()
 
 -- Better folds
-add "chrisgrieser/nvim-origami"
 require("origami").setup {
     autofold = {
         enabled = false,
@@ -61,7 +48,6 @@ require("origami").setup {
 }
 
 -- which-key
-add "folke/which-key.nvim"
 require("which-key").setup {
     delay = 500,
     icons = {
@@ -79,7 +65,6 @@ require("which-key").setup {
 vim.keymap.set("n", "<leader>rw", vim.cmd.WhichKey, { desc = "[W]hichkey all keymaps" })
 
 -- gitsigns
-add "lewis6991/gitsigns.nvim"
 require("gitsigns").setup {
     current_line_blame = false,
     current_line_blame_opts = {
@@ -92,5 +77,4 @@ vim.keymap.set("n", "<leader>tb", function()
 end, { desc = "[T]oggle Line [B]lame" })
 
 -- Highlight colors
-add "brenoprata10/nvim-highlight-colors"
 require("nvim-highlight-colors").setup {}

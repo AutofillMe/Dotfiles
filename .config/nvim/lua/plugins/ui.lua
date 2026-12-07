@@ -1,9 +1,4 @@
-local add = function(plugin)
-    vim.pack.add(plugin, { confirm = false })
-end
-
 -- File Tree Picker
-add { "https://github.com/nvim-tree/nvim-tree.lua" }
 require("nvim-tree").setup {
     disable_netrw = true,
     hijack_cursor = true,
@@ -39,7 +34,6 @@ require("nvim-tree").setup {
 vim.keymap.set("n", "<leader>a", vim.cmd.NvimTreeToggle, { desc = "nvimtree toggle window" })
 
 -- Tab/Buff Bar
-add { "https://github.com/romgrk/barbar.nvim" }
 require("barbar").setup {
     sidebar_filetypes = {
         NvimTree = true,
@@ -69,7 +63,6 @@ vim.keymap.set("n", "<leader>x", function()
 end, { desc = "Close Window" })
 
 -- Theme
-add { { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } }
 require("catppuccin").setup {
     flavour = "mocha",
     no_italic = true,
@@ -82,7 +75,6 @@ require("catppuccin").setup {
 vim.cmd.colorscheme "catppuccin-nvim"
 
 -- Status Line
-add { "https://github.com/nvim-lualine/lualine.nvim" }
 require("lualine").setup {
     sections = {
         lualine_a = { "mode" },
@@ -110,7 +102,6 @@ require("lualine").setup {
 }
 
 -- Twilight
-add { "https://github.com/folke/twilight.nvim" }
 require("twilight").setup {
     dimming = {
         alpha = 0.5,

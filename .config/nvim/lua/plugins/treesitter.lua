@@ -1,10 +1,4 @@
-local add = function(plugin)
-    vim.pack.add(plugin, { confirm = false })
-end
-
 -- Treesitter
-add { { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" } }
-
 local parsers =
     { "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim", "vimdoc", "python" }
 require("nvim-treesitter").install(parsers)
@@ -68,11 +62,9 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- Text Objects
-add { "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" }
 require("nvim-treesitter-textobjects").setup {}
 
 -- Treesitter Context
-add { "https://github.com/nvim-treesitter/nvim-treesitter-context" }
 require("treesitter-context").setup {
     mode = "topline",
 }

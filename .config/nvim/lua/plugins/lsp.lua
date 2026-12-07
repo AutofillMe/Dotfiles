@@ -1,13 +1,7 @@
-local add = function(plugin)
-    vim.pack.add(plugin, { confirm = false })
-end
-
 -- Fidget
-add { "https://github.com/j-hui/fidget.nvim" }
 require("fidget").setup {}
 
 -- Tiny Code Actions
-add { "https://github.com/rachartier/tiny-code-action.nvim" }
 require("tiny-code-action").setup {
     picker = {
         "telescope",
@@ -159,13 +153,6 @@ local servers = {
 
 local tools = {
     "stylua",
-}
-
-add {
-    "https://github.com/neovim/nvim-lspconfig",
-    "https://github.com/mason-org/mason.nvim",
-    "https://github.com/mason-org/mason-lspconfig.nvim",
-    "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 }
 
 require("mason").setup {}

@@ -1,9 +1,10 @@
 -- Enable faster startup by caching compiled Lua modules
 vim.loader.enable()
 
-require "opts"
-require "remaps"
 require "autocmd"
+require "opts"
+require "pack"
+require "remaps"
 
 vim.diagnostic.config {
     update_in_insert = false,
