@@ -41,28 +41,29 @@ pcall(require("telescope").load_extension, "fzf")
 pcall(require("telescope").load_extension, "ui-select")
 pcall(require("telescope").load_extension, "aerial")
 pcall(require("telescope").load_extension, "frecency")
-vim.keymap.set("n", "<leader>ff", function()
-    require("telescope.builtin").find_files()
-end, { desc = "Telescope [F]ind [F]iles" })
+local builtin = require 'telescope.builtin'
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = "[F]ind [F]iles" })
+vim.keymap.set({ "n", "v" }, "<leader>fw", builtin.grep_string, { desc = "[F]ind current [W]ord" })
+vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "[F]ind by [G]rep" })
 vim.keymap.set("n", "<leader>fn", function()
     require("telescope.builtin").find_files {
         cwd = vim.fn.stdpath "config",
         follow = true,
     }
-end, { desc = "Telescope [F]ind [N]eovim Files" })
+end, { desc = "[F]ind [N]eovim Files" })
 vim.keymap.set("n", "<leader>fa", function()
     require("telescope.builtin").find_files {
         follow = true,
         no_ignore = true,
         hidden = true,
     }
-end, { desc = "Telescope [F]ind [A]ll Files" })
+end, { desc = "[F]ind [A]ll Files" })
 vim.keymap.set("n", "<leader>fo", function()
     require("telescope").extensions.aerial.aerial()
-end, { desc = "Telescope [F]ind Code [O]utline" })
+end, { desc = "[F]ind Code [O]utline" })
 vim.keymap.set("n", "<leader>fr", function()
     require("telescope").extensions.frecency.frecency {
         workspace = "CWD",
         path_display = { "filename_first" },
     }
-end, { desc = "Telescope [F]ind [R]ecent" })
+end, { desc = "[F]ind [R]ecent" })
