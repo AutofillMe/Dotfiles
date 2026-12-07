@@ -59,10 +59,10 @@ vim.keymap.set("n", "<leader>fa", function()
     }
 end, { desc = "[F]ind [A]ll Files" })
 vim.keymap.set("n", "<leader>fo", function()
-    builtin.extensions.aerial.aerial()
+    require("telescope").extensions.aerial.aerial()
 end, { desc = "[F]ind Code [O]utline" })
 vim.keymap.set("n", "<leader>fr", function()
-    builtin.extensions.frecency.frecency {
+    rrequire("telescope").extensions.frecency.frecency {
         workspace = "CWD",
         path_display = { "filename_first" },
     }
