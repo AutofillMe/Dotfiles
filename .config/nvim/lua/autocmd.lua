@@ -17,11 +17,6 @@ end, {
 
 -- Diff current buffer with prev saved version
 vim.api.nvim_create_user_command("DeltaOrig", function()
-    if not vim.bo.modified then
-        vim.notify("No changes to diff", vim.log.levels.INFO)
-        return
-    end
-
     local orig_buf = vim.api.nvim_get_current_buf()
     local file = vim.fn.expand "%:p"
     if file == "" then
@@ -33,7 +28,11 @@ vim.api.nvim_create_user_command("DeltaOrig", function()
     local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
 
     local tmp = vim.fn.tempname() .. (ext ~= "" and ("." .. ext) or "")
-    vim.fn.writefile(lines, tmp)
+    if vim.bo[orig_buf].modified then
+        vim.fn.writefile(lines, tmp)
+    else
+        vim.fn.filecopy(file, tmp)
+    end
 
     vim.cmd "vnew"
     local term_buf = vim.api.nvim_get_current_buf()
@@ -44,7 +43,7 @@ vim.api.nvim_create_user_command("DeltaOrig", function()
         end,
     })
 
-    vim.bo.bufhidden = "wipe"
+    vim.bo[term_buf].bufhidden = "wipe"
     vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = term_buf, silent = true })
     vim.keymap.set("n", "w", function()
         vim.api.nvim_buf_call(orig_buf, function()
