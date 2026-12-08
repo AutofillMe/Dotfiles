@@ -63,10 +63,6 @@ vim.keymap.set(
 )
 vim.keymap.set("n", "<leader>rx", "<cmd>!chmod +x %<CR>", { silent = true, desc = "CMD chmod +x <file>" })
 
--- Comment out stuff
-vim.keymap.set("n", "<leader>/", "gcc", { desc = "Toggle comment", remap = true })
-vim.keymap.set("v", "<leader>/", "gc", { desc = "Toggle comment", remap = true })
-
 -- goto definition split from @ProgrammingHeadache
 vim.keymap.set("n", "gs", function()
     vim.cmd "vsplit"
