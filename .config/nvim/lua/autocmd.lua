@@ -17,34 +17,34 @@ end, {
 
 -- Diff current buffer with prev saved version
 vim.api.nvim_create_user_command("DeltaOrig", function()
-  local orig_buf = vim.api.nvim_get_current_buf()
-  local file = vim.fn.expand('%:p')
-  if file == '' then
-    vim.notify("Buffer has no file on disk", vim.log.levels.WARN)
-    return
-  end
+    local orig_buf = vim.api.nvim_get_current_buf()
+    local file = vim.fn.expand "%:p"
+    if file == "" then
+        vim.notify("Buffer has no file on disk", vim.log.levels.WARN)
+        return
+    end
 
-  local ext = vim.fn.expand('%:e')
-  local lines = vim.api.nvim_buf_get_lines(orig_buf, 0, -1, false)
+    local ext = vim.fn.expand "%:e"
+    local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
 
-  local tmp = vim.fn.tempname() .. (ext ~= '' and ('.' .. ext) or '')
-  vim.fn.writefile(lines, tmp)
+    local tmp = vim.fn.tempname() .. (ext ~= "" and ("." .. ext) or "")
+    vim.fn.writefile(lines, tmp)
 
-  vim.cmd('vnew')
-  vim.fn.termopen({ 'delta', '--paging=never', file, tmp }, {
-    on_exit = function()
-      vim.fn.delete(tmp)
-    end,
-  })
+    vim.cmd "vnew"
+    vim.fn.termopen({ "delta", "--paging=never", file, tmp }, {
+        on_exit = function()
+            vim.fn.delete(tmp)
+        end,
+    })
 
-  vim.bo.bufhidden = 'wipe'
-  vim.keymap.set('n', 'q', '<cmd>close<cr>', { buffer = 0, silent = true })
-  vim.keymap.set('n', 'w', function()
-    vim.api.nvim_buf_call(orig_buf, function()
-      vim.cmd('write')
-    end)
-    vim.cmd('close')
-  end, { buffer = 0, silent = true })
+    vim.bo.bufhidden = "wipe"
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = 0, silent = true })
+    vim.keymap.set("n", "w", function()
+        vim.api.nvim_buf_call(orig_buf, function()
+            vim.cmd "write"
+        end)
+        vim.cmd "close"
+    end, { buffer = 0, silent = true })
 end, { desc = "Diff current buf w/ original" })
 
 -- Rember where I was last in a file
