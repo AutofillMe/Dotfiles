@@ -34,4 +34,9 @@ require("blink.cmp").setup {
             show_on_insert_on_trigger_character = false,
         },
     },
+
+    cmdline = {
+        keymap = { preset = "inherit" },
+        completion = { menu = { auto_show = true } },
+    },
 }
