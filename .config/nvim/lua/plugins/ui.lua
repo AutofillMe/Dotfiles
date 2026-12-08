@@ -53,6 +53,8 @@ vim.keymap.set("n", "<leader>br", vim.cmd.BufferRestore, { desc = "[B]uffer [R]e
 vim.keymap.set("n", "<leader>x", function()
     if vim.bo.buftype == "terminal" then
         vim.cmd "bdelete!"
+    elseif vim.bo.filetype == "checkhealth" then
+        vim.cmd "bdelete!"
     elseif vim.bo.buftype == "nofile" then
         vim.cmd "close"
     elseif vim.bo.buftype == "quickfix" then
