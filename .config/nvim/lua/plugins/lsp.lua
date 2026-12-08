@@ -131,7 +131,7 @@ local servers = {
                 },
                 workspace = {
                     checkThirdParty = false,
-                    library = { vim.env.RUNTIME },
+                    library = { vim.env.VIMRUNTIME },
                 },
             })
         end,
