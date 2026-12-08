@@ -227,12 +227,11 @@ post_install() {
     # Remove bash files
     rm ${HOME}/.bash*
 
-    # Remove zcompdump
-    rm ${HOME}/.zcompdump
-
-    # Move .gtkrc-2.0
-    mv ${HOME}/.gtkrc-2.0 "$XDG_CONFIG_HOME"/gtk-2.0/gtkrc/.gtkrc-2.0
-
+    # Remove zcompdump (dont worry it will get remade under the correct XDG directory)
+    if [[ -f "$HOME"/.zcompdump ]]; then
+        rm "$HOME"/.zcompdump
+    fi
+    
     # Goodbye stuff I dont want
     dnfRemove=(
         neochat
@@ -249,6 +248,9 @@ post_install() {
     )
     
     sudo dnf remove -y "${dnfRemove[@]}"
+
+    # Install glow
+    sudo dnf install $(curl -s https://api.github.com/repos/charmbracelet/glow/releases/latest | rg -oP '"browser_download_url": "\K[^"]*x86_64\.rpm') -y
 
     # Remove useless configs
     rm ~/.config/konsolerc
