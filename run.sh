@@ -57,7 +57,6 @@ install_packages() {
     # Install cli tools and packages via dnf
     dnfInstall=(
         fzf
-        speedtest-cli
         bat
         trash-cli
         ripgrep
