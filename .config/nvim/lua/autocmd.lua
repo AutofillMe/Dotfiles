@@ -17,6 +17,11 @@ end, {
 
 -- Diff current buffer with prev saved version
 vim.api.nvim_create_user_command("DeltaOrig", function()
+    if not vim.bo.modified then
+        vim.notify("No changes to diff", vim.log.levels.INFO)
+        return
+    end
+
     local orig_buf = vim.api.nvim_get_current_buf()
     local file = vim.fn.expand "%:p"
     if file == "" then
@@ -31,20 +36,22 @@ vim.api.nvim_create_user_command("DeltaOrig", function()
     vim.fn.writefile(lines, tmp)
 
     vim.cmd "vnew"
-    vim.fn.termopen({ "delta", "--paging=never", file, tmp }, {
+    local term_buf = vim.api.nvim_get_current_buf()
+    vim.fn.jobstart({ "delta", "--paging=never", file, tmp }, {
+        term = true,
         on_exit = function()
             vim.fn.delete(tmp)
         end,
     })
 
     vim.bo.bufhidden = "wipe"
-    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = 0, silent = true })
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = term_buf, silent = true })
     vim.keymap.set("n", "w", function()
         vim.api.nvim_buf_call(orig_buf, function()
             vim.cmd "write"
         end)
         vim.cmd "close"
-    end, { buffer = 0, silent = true })
+    end, { buffer = term_buf, silent = true })
 end, { desc = "Diff current buf w/ original" })
 
 -- Rember where I was last in a file
