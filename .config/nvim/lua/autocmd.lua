@@ -16,7 +16,7 @@ end, {
 })
 
 -- Diff current buffer with prev saved version
-vim.api.nvim_create_user_command("DeltaOrig", function()
+vim.api.nvim_create_user_command("DiffBuf", function()
     local orig_buf = vim.api.nvim_get_current_buf()
     local file = vim.fn.expand "%:p"
     if file == "" then

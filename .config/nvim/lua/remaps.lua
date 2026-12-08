@@ -76,4 +76,4 @@ vim.keymap.set("x", "<BS>", "in", { remap = true, desc = "Shrink treesitter sele
 
 
 -- diff current buffer against saved
-vim.keymap.set("n", "<leader>rd", vim.cmd.DeltaOrig, { desc = "[D]iff current buffer" })
+vim.keymap.set("n", "<leader>rd", vim.cmd.DiffBuf, { desc = "[D]iff current buffer" })
