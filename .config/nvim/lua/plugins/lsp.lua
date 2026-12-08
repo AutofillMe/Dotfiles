@@ -71,10 +71,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             })
         end
 
-        -- The following code creates a keymap to toggle inlay hints in your
-        -- code, if the language server you are using supports them
-        --
-        -- This may be unwanted, since they displace some of your code
         if client and client:supports_method("textDocument/inlayHint", event.buf) then
             map("<leader>th", function()
                 local enabled = vim.lsp.inlay_hint.is_enabled {
@@ -127,7 +123,7 @@ local servers = {
                 end
             end
 
-            local current_settings = client.config.settings --[[@as lspconfig.settings.lua_ls]]
+            local current_settings = client.config.settings
             client.config.settings.Lua = vim.tbl_deep_extend("force", current_settings.Lua, {
                 runtime = {
                     version = "LuaJIT",
@@ -135,17 +131,16 @@ local servers = {
                 },
                 workspace = {
                     checkThirdParty = false,
-                    -- NOTE: this is a lot slower and will cause issues when working on your own configuration.
-                    --  See https://github.com/neovim/nvim-lspconfig/issues/3189
-                    library = vim.tbl_filter(function(path)
-                        return not path:match(vim.pesc(vim.fn.stdpath "config") .. "/after")
-                    end, vim.api.nvim_get_runtime_file("", true)),
+                    library = { vim.env.RUNTIME },
                 },
             })
         end,
         settings = {
             Lua = {
                 format = { enable = false }, -- Disable formatting (formatting is done by stylua)
+                diagnostics = {
+                    globals = { "vim" },
+                },
             },
         },
     },
