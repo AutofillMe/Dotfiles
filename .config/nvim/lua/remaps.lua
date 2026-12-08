@@ -73,3 +73,7 @@ end, { desc = "LSP [G]oto Def and [S]plit" })
 -- Treesitter context aware incremental selection
 vim.keymap.set("x", "v", "an", { remap = true, desc = "Expand treesitter selection" })
 vim.keymap.set("x", "<BS>", "in", { remap = true, desc = "Shrink treesitter selection" })
+
+
+-- diff current buffer against saved
+vim.keymap.set("n", "<leader>rd", vim.cmd.DeltaOrig, { desc = "[D]iff current buffer" })

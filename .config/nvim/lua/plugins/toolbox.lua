@@ -33,9 +33,9 @@ vim.keymap.set("n", "<leader>lst", "<cmd>LiveServerStop %<CR>", { silent = true,
 
 -- Generate Annotations
 require("neogen").setup {}
-vim.keymap.set("n", "<Leader>rd", function()
+vim.keymap.set("n", "<Leader>rg", function()
     require("neogen").generate()
-end, { desc = "Generate [D]ocstring" })
+end, { desc = "[G]enerate Docstring" })
 
 -- Something Pretty
 require("modicator").setup()
