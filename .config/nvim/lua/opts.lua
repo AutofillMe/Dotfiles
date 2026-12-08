@@ -1,3 +1,11 @@
+-- Disable stuff
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
+-- Leader key
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
@@ -67,9 +75,6 @@ vim.opt.splitkeep = "screen"
 vim.opt.confirm = true
 vim.opt.completeopt = { "menu", "menuone", "noselect" }
 
--- Disable netrw
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
 
 -- Folding
 vim.opt.foldlevel = 99

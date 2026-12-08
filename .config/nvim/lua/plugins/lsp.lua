@@ -86,7 +86,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 local servers = {
-    clangd = {},
+    clangd = {
+        filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
+    },
     ruff = {
         init_options = {
             settings = {
