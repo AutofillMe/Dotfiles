@@ -126,14 +126,23 @@ font_check() {
     echo "Performing Font Update and Check..."
     # Refresh Font Cache
     fc-cache -f
+
+    # Count the times "NerdFont" appears (should be >4)
+    local count=0
     if command -v rg &>/dev/null; then
-        fc-list | rg "NerdFont" --color=always | tail
+        count=$(fc-list | rg -c "NerdFont")
     else
-        fc-list | grep "NerdFont" | tail
+        count=$(fc-list | grep -c "NerdFont")
     fi
 
     # Check if the font installed
-    checkpoint "Do you see NerdFont more than twice?"
+    if (( count > 4 )); then
+        echo "OK: Found $count NerdFont entries."
+    else
+        echo "ERROR: Expected >4 NerdFont entries, found $count." >&2
+        return 1
+    fi
+
     echo # Added to add newline for log file clarity
     echo "Done."
 }
