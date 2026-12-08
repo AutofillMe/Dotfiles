@@ -38,15 +38,15 @@ require "plugins.telescope"
 -- UI
 require "plugins.ui"
 
+-- Code Completion
+require "plugins.cmp"
+
 -- LSP and Conform
 require "plugins.lsp"
 require "plugins.conform"
 
 -- Treesitter & friends
 require "plugins.treesitter"
-
--- Code Completion
-require "plugins.cmp"
 
 -- Toolbox
 require "plugins.toolbox"
