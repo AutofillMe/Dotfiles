@@ -51,13 +51,9 @@ vim.keymap.set("n", "<leader>bp", vim.cmd.BufferPick, { desc = "[B]uffer [P]ick"
 vim.keymap.set("n", "<leader>bn", vim.cmd.BufferPin, { desc = "[B]uffer Pi[N]/Unpi[N]" })
 vim.keymap.set("n", "<leader>br", vim.cmd.BufferRestore, { desc = "[B]uffer [R]estore" })
 vim.keymap.set("n", "<leader>x", function()
-    if vim.bo.buftype == "terminal" then
+    if vim.bo.buftype == "terminal" or vim.bo.filetype == "checkhealth" then
         vim.cmd "bdelete!"
-    elseif vim.bo.filetype == "checkhealth" then
-        vim.cmd "bdelete!"
-    elseif vim.bo.buftype == "nofile" then
-        vim.cmd "close"
-    elseif vim.bo.buftype == "quickfix" then
+    elseif vim.bo.buftype == "quickfix" or vim.bo.buftype == "help" or vim.bo.buftype == "nofile" then
         vim.cmd "close"
     else
         vim.cmd "BufferClose"
