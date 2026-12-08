@@ -7,7 +7,7 @@ require("tiny-code-action").setup {
         "telescope",
         opts = {
             layout_strategy = "vertical",
-            ayout_config = {
+            layout_config = {
                 vertical = {
                     preview_height = 0.5,
                 },
