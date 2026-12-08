@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 run_version() {
-    echo "run.sh version 1.2"
+    echo "run.sh version 1.3"
 }
 
 confirm() {
