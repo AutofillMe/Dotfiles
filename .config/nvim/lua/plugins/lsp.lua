@@ -145,6 +145,7 @@ local servers = {
 
 local tools = {
     "stylua",
+    "clang-format",
 }
 
 require("mason").setup {}
