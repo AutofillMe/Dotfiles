@@ -107,7 +107,7 @@ require("twilight").setup {
     context = 5,
 }
 vim.keymap.set("n", "<leader>tw", function()
-  require("twilight").toggle()
+    require("twilight").toggle()
 end, { desc = "[T]oggle T[w]ilight" })
 
 -- Harpoon (maybe later?)
