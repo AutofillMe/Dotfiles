@@ -3,8 +3,6 @@ local parsers =
     { "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim", "vimdoc", "python" }
 require("nvim-treesitter").install(parsers)
 
----@param buf integer
----@param language string
 local function treesitter_try_attach(buf, language)
     -- Check if the buffer is valid (might not be after install completes)
     if not vim.api.nvim_buf_is_valid(buf) then

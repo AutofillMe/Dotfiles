@@ -10,6 +10,16 @@ require("telescope").setup {
             "build/",
             "dist/",
         },
+        vimgrep_arguments = {
+            "rg",
+            "--color=never",
+            "--no-heading",
+            "--with-filename",
+            "--line-number",
+            "--column",
+            "--smart-case",
+            "--follow",
+        },
     },
     extensions = {
         ["ui-select"] = { require("telescope.themes").get_dropdown() },

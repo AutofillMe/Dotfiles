@@ -5,10 +5,8 @@ require("neotab").setup {}
 vim.o.cmdheight = 0
 require("vim._core.ui2").enable {}
 
----@diagnostic disable-next-line: missing-fields
 require("tiny-cmdline").setup {
     on_reposition = require("tiny-cmdline").adapters.blink,
-    ---@diagnostic disable-next-line: missing-fields
     width = {
         value = "70%", -- "N%" = fraction of editor columns, integer = absolute columns
     },
