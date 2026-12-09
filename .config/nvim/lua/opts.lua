@@ -75,6 +75,8 @@ vim.opt.splitkeep = "screen"
 -- Miscellaneous
 vim.opt.confirm = true
 vim.opt.completeopt = { "menu", "menuone", "noselect" }
+vim.opt.wildmenu = false
+vim.opt.wildoptions = ""
 
 -- Folding
 vim.opt.foldlevel = 99
