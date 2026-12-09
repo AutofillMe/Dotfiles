@@ -53,6 +53,47 @@ vim.api.nvim_create_user_command("DiffBuf", function()
     end, { buffer = term_buf, silent = true })
 end, { desc = "Diff current buf w/ original" })
 
+-- help me with better commit msgs
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "gitcommit",
+    callback = function()
+        local commit_win = vim.api.nvim_get_current_win()
+
+        vim.opt_local.spell = true
+
+        vim.cmd "vnew"
+        local help_buf = vim.api.nvim_get_current_buf()
+        local help_win = vim.api.nvim_get_current_win()
+        local help_text = {
+            "Format of the commit message:",
+            "",
+            "<type>(<optional scope>): <subject>",
+            "",
+            "'type' must be one of the following:",
+            "",
+            "    feat: new feature for the user, not a new feature for a build script",
+            "    fix: bug fix for the user, not a fix to a build script",
+            "    docs: changes to the documentation",
+            "    style: formatting, missing semi-colons, etc; no production code change",
+            "    refactor: refactoring production code, eg. renaming a variable",
+            "    test: adding missing tests, refactoring tests; no production code change",
+            "    chore: regular code maintenance and updating grunt tasks etc; no production code change (eg: dotfiles)",
+            "    build: build-related changes, updating build config, dev tools or other changes irrelevant to the user",
+            "    perf: code change that improves performance",
+        }
+
+        vim.api.nvim_buf_set_lines(help_buf, 0, -1, false, help_text)
+
+        vim.wo[help_win].wrap = true
+        vim.wo[help_win].linebreak = true
+        vim.bo[help_buf].buftype = "nofile"
+        vim.bo[help_buf].bufhidden = "wipe"
+        vim.bo[help_buf].modifiable = false
+
+        vim.api.nvim_set_current_win(commit_win)
+    end,
+})
+
 -- Rember where I was last in a file
 vim.api.nvim_create_autocmd("BufReadPost", {
     desc = "Open file at the last position it was edited earlier",
