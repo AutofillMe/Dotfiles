@@ -25,12 +25,11 @@ vim.keymap.set({ "n", "v" }, "<leader>bf", function()
     require("conform").format({
         async = true,
         lsp_format = "fallback",
-    },
-        function(err)
-            if err then
-                vim.notify("Format failed: " .. err, vim.log.levels.ERROR)
-            else
-                vim.notify("Formatted with: " .. table.concat(get_formatter_names(bufnr), ", "), vim.log.levels.INFO)
-            end
-        end)
+    }, function(err)
+        if err then
+            vim.notify("Format failed: " .. err, vim.log.levels.ERROR)
+        else
+            vim.notify("Formatted with: " .. table.concat(get_formatter_names(bufnr), ", "), vim.log.levels.INFO)
+        end
+    end)
 end, { desc = "Conform [B]uffer [F]ormat" })
