@@ -1,5 +1,9 @@
 -- Fidget
-require("fidget").setup {}
+require("fidget").setup {
+    notification = {
+        override_vim_notify = true,
+    },
+}
 
 -- Tiny Code Actions
 require("tiny-code-action").setup {
