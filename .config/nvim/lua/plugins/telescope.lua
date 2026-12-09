@@ -38,6 +38,7 @@ pcall(require("telescope").load_extension, "fzf")
 pcall(require("telescope").load_extension, "ui-select")
 pcall(require("telescope").load_extension, "aerial")
 pcall(require("telescope").load_extension, "frecency")
+pcall(require("telescope").load_extension, "fidget")
 local builtin = require "telescope.builtin"
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "[F]ind [F]iles" })
 vim.keymap.set({ "n", "v" }, "<leader>fs", builtin.grep_string, { desc = "[F]ind current [S]tring" })
@@ -73,3 +74,6 @@ vim.keymap.set("n", "<leader>fr", function()
         path_display = { "filename_first" },
     }
 end, { desc = "[F]ind [R]ecent" })
+vim.keymap.set("n", "<leader>fi", function()
+    require("telescope").extensions.fidget.fidget()
+end, { desc = "[F]ind F[i]dget Messages" })
