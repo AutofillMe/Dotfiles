@@ -8,10 +8,11 @@ alias n="nvim"
 alias vim="nvim"
 alias v="vi"
 alias grep="rg"
-alias gs="git status"
 alias ff="fastfetch"
 alias py="python3"
 alias python="python3"
+alias gs="git status"
+alias gca="git commit -a"
 # alias rm='echo "EMERGENCY USE ONLY"; false'
 
 # Navigation
