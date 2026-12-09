@@ -62,6 +62,7 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.opt_local.spell = true
 
         vim.cmd "vnew"
+        vim.cmd("resize " .. math.floor(vim.o.columns / 3))
         local help_buf = vim.api.nvim_get_current_buf()
         local help_win = vim.api.nvim_get_current_win()
         local help_text = {
