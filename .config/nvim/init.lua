@@ -50,3 +50,6 @@ require "plugins.treesitter"
 
 -- Toolbox
 require "plugins.toolbox"
+
+-- Linters
+require "plugins.lint"
