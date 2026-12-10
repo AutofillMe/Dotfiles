@@ -78,6 +78,7 @@ install_packages() {
         tokei
         vlc
         python3.15
+        python3-pip
         sddm
         sddm-kcm
         sddm-wayland-plasma
