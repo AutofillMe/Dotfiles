@@ -115,7 +115,6 @@ local servers = {
         },
     },
     jq = {},
-    commitlint = {},
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
@@ -153,6 +152,7 @@ local servers = {
 local tools = {
     "stylua",
     "clang-format",
+    "commitlint",
 }
 
 require("mason").setup {}
@@ -166,6 +166,17 @@ vim.list_extend(ensure_installed, tools)
 require("mason-tool-installer").setup {
     ensure_installed = ensure_installed,
 }
+
+require("lint").linters_by_ft = {
+    gitcommit = { "commitlint" },
+}
+
+vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
+    pattern = "COMMIT_EDITMSG",
+    callback = function()
+        require("lint").try_lint "commitlint"
+    end,
+})
 
 vim.lsp.config("*", {
     capabilities = require("blink.cmp").get_lsp_capabilities(),
