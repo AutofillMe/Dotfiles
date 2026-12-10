@@ -12,7 +12,6 @@ require("tiny-cmdline").setup {
     },
 }
 
-
 -- Treesj
 require("treesj").setup {
     use_default_keymaps = false,
