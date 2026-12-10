@@ -115,6 +115,7 @@ local servers = {
         },
     },
     jq = {},
+    commitlint = {},
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
