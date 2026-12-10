@@ -77,8 +77,11 @@ zinit cdreplay -q
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-bindkey '^[[A' history-search-backward
-bindkey '^[[B' history-search-forward
+bindkey -v
+
+bindkey '^p' history-search-backward
+bindkey '^n' history-search-forward
+bindkey '^f' autosuggest-accept
 
 # History
 HISTFILE="$XDG_STATE_HOME/zsh/history"
@@ -95,8 +98,8 @@ setopt HIST_FIND_NO_DUPS
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
-zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'lsd --tree --depth=2 -A --group-dirs=first --color=always --icon=always $realpath'
+zstyle ':fzf-tab:*' fzf-flags --height=35%
 
 # Shell integrations
 eval "$(fzf --zsh)"
