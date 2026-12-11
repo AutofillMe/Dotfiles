@@ -1,4 +1,4 @@
-vim.keymap.set("n", ";", ":")
+vim.keymap.set({"n", "v"}, ";", ":")
 
 vim.keymap.set("n", "<Esc>", function()
     vim.cmd "nohlsearch"
