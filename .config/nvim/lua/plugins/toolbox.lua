@@ -57,6 +57,8 @@ require("which-key").setup {
         { "<leader>b", group = "[B]uffer" },
         { "<leader>l", group = "[L]ive Server" },
         { "<leader>r", group = "c[r]ilp Tools" },
+        { "<leader>fd", group = "Telescope [D]AP" },
+        { "<leader>p", group = "DA[P]" },
     },
 }
 vim.keymap.set("n", "<leader>rw", vim.cmd.WhichKey, { desc = "[W]hichkey all keymaps" })

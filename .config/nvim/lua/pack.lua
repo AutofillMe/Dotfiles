@@ -22,6 +22,13 @@ vim.pack.add({
     -- Lint
     "https://github.com/mfussenegger/nvim-lint",
 
+    -- DAP
+    "https://github.com/mfussenegger/nvim-dap",
+    "https://github.com/theHamsta/nvim-dap-virtual-text",
+    "https://github.com/LiadOz/nvim-dap-repl-highlights",
+    "https://github.com/igorlfs/nvim-dap-view",
+    "https://github.com/mfussenegger/nvim-dap-python",
+
     -- Telescope
     "https://github.com/nvim-lua/plenary.nvim",
     "https://github.com/nvim-telescope/telescope.nvim",
@@ -29,6 +36,7 @@ vim.pack.add({
     "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
     "https://github.com/nvim-telescope/telescope-frecency.nvim",
     "https://github.com/stevearc/aerial.nvim",
+    "https://github.com/nvim-telescope/telescope-dap.nvim",
 
     -- Toolbox
     "https://github.com/kawre/neotab.nvim",

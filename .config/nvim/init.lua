@@ -45,6 +45,9 @@ require "plugins.cmp"
 require "plugins.lsp"
 require "plugins.conform"
 
+-- DAP
+require "plugins.dap"
+
 -- Treesitter & friends
 require "plugins.treesitter"
 

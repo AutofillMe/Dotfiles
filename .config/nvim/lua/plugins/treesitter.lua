@@ -1,6 +1,20 @@
 -- Treesitter
 local parsers =
-    { "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim", "vimdoc", "python" }
+    {
+        "bash",
+        "c",
+        "diff",
+        "html",
+        "lua",
+        "luadoc",
+        "markdown",
+        "markdown_inline",
+        "query",
+        "vim",
+        "vimdoc",
+        "python",
+        "dap_repl",
+    }
 require("nvim-treesitter").install(parsers)
 
 local function treesitter_try_attach(buf, language)
