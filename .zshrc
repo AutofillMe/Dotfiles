@@ -85,6 +85,7 @@ KEYTIMEOUT=1
 function clipboard-yank {
     zle .$WIDGET
     print -rn -- "$CUTBUFFER" | wl-copy
+    zle -M "Copied $CUTBUFFER to clipboard"
 }
 
 # Vi-mode yank commands
