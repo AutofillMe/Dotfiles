@@ -26,6 +26,7 @@ export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR"/npm
 export MANPAGER="nvim +Man!"
 export EDITOR="nvim"
 export VISUAL="nvim"
+export FZF_DEFAULT_OPTS='--layout=reverse'
 
 # Rust Stuff
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
@@ -111,6 +112,9 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_SAVE_NO_DUPS
 setopt HIST_FIND_NO_DUPS
+setopt HIST_REDUCE_BLANKS
+setopt INC_APPEND_HISTORY
+setopt NO_BEEP
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
