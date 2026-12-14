@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
 
+#               ,             oooo   o8o
+#             ,o8             `888   `"'
+#   .oooo.  .o888oo  .ooooo.   888  oooo   .ooooo.  oooo d8b
+#  `P  )88b   888   d88' `88b  888  `888  d88' `88b `888""8P
+#   .oP"888   888   888ooo888  888   888  888ooo888  888
+#  d8(  888   888 . 888    .o  888   888  888    .o  888    Fedora KDE System Build Tool
+#  `Y888""8o  "888" `Y8bod8P' o888o o888o `Y8bod8P' d888b   by: crilp
+
 print_logo() {
-    printf '%b\n' "\033[38;2;173;146;255m               .             oooo   o8o\033[0m"
-    printf '%b\n' "\033[38;2;173;146;255m             .o8             \`888   \`\"'"
+    printf '%b\n' "\033[38;2;173;146;255m               ,             oooo   o8o\033[0m"
+    printf '%b\n' "\033[38;2;173;146;255m             ,o8             \`888   \`\"'"
     printf '%b\n' "\033[38;2;157;124;255m   .oooo.  .o888oo  .ooooo.   888  oooo   .ooooo.  oooo d8b\033[0m"
-    printf '%b\n' "\033[38;2;157;124;255m  \`P  )88b   888   d88' \`88b  888  \`888  d88' \`88b \`888\"\"8P\033[0m"
-    printf '%b\n' "\033[38;2;144;107;255m   .oP\"888   888   888ooo888  888   888  888ooo888  888\033[0m"
-    printf '%b\n' "\033[38;2;144;107;255m  d8(  888   888 . 888    .o  888   888  888    .o  888\033[0m    Fedora KDE System Build Tool"
-    printf '%b\n' "\033[38;2;128;86;255m  \`Y888\"\"8o  \"888\" \`Y8bod8P' o888o o888o \`Y8bod8P' d888b\033[0m   by: crilp"
+    printf '%b\n' "\033[38;2;157;124;255m  \`P  )88b  888   d88' \`88b  888  \`888  d88' \`88b \`888\"\"8P\033[0m"
+    printf '%b\n' "\033[38;2;144;107;255m   .oP\"888  888   888ooo888  888   888  888ooo888  888\033[0m"
+    printf '%b\n' "\033[38;2;144;107;255m  d8(  888  888 . 888    .o  888   888  888    .o  888\033[0m    Fedora KDE System Build Tool"
+    printf '%b\n' "\033[38;2;128;86;255m  \`Y888\"\"8o \"888\" \`Y8bod8P' o888o o888o \`Y8bod8P' d888b\033[0m   by: crilp"
 }
 
 validate_input() {
