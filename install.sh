@@ -48,7 +48,7 @@ show_help() {
 
 trap "echo 'Script interrupted. Exiting...'; exit 1" INT
 
-script_version="3.0"
+script_version="3.1"
 do_logging=true
 
 while getopts ":hv-:" opt; do
@@ -148,20 +148,6 @@ checkpoint "Are you sure that you want to continue?"
 echo
 
 # Prompt which task checkpoint they would like to run
-TASK_FUNCTIONS=(
-    all_tasks
-    copr_install
-    install_packages
-    nerd_font_install
-    font_check
-    logout_delay
-    neovim_prep
-    tealdeer_update
-    run_stow
-    cleanup
-    post_install
-)
-
 echo "Which tasks would you like to execute?"
 echo "Provide the input as a spaced list of numbers or just type 0 for all tasks. (Note: all_tasks does not run post_install)"
 max_index=0
