@@ -5,14 +5,7 @@
 #----------------------------------------------------------
 
 run_version() {
-    echo "run.sh version 1.4"
-}
-
-confirm() {
-    local answer
-    printf "%s" "${1:-Are you sure? [Y/N]} "
-    read -r answer
-    [[ "$answer" =~ ^([yY][eE][sS]|[yY])$ ]]
+    echo "run.sh version 1.5"
 }
 
 checkpoint() {
