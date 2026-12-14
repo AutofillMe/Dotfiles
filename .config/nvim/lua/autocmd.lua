@@ -132,6 +132,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
             vim.wo[help_win].wrap = true
             vim.wo[help_win].linebreak = true
+            vim.wo[help_win].spell = false
             vim.bo[help_buf].buftype = "nofile"
             vim.bo[help_buf].bufhidden = "wipe"
             vim.bo[help_buf].modifiable = false
