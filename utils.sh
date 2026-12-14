@@ -4,8 +4,8 @@
 # Stores functions used in install.sh
 #----------------------------------------------------------
 
-run_version() {
-    echo "run.sh version 1.5"
+utils_version() {
+    echo "utils.sh version 2.0"
 }
 
 checkpoint() {

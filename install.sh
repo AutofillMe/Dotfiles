@@ -130,11 +130,11 @@ echo "Running as user: $USER"
 echo "Home directory: $HOME"
 
 # Source all functions
-source "$HOME/.dotfiles/run.sh" || {
-    echo "Failed to source $HOME/.dotfiles/run.sh" >&2
+source "$HOME/.dotfiles/utils.sh" || {
+    echo "Failed to source $HOME/.dotfiles/utils.sh" >&2
     exit 1
 }
-run_version
+utils_version
 
 # Make sure this is running on Nobara
 echo "This is a custom script for use in Fedora Linux 45 KDE.  I cannot guarantee it will work in other distros."
