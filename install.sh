@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 
-script_version="2.5"
+print_logo() {
+    cat << "EOF"
+              .             oooo   o8o
+            .o8             `888   `"'
+ .oooo.   .o888oo  .ooooo.   888  oooo   .ooooo.  oooo d8b
+`P  )88b    888   d88' `88b  888  `888  d88' `88b `888""8P
+ .oP"888    888   888ooo888  888   888  888ooo888  888
+d8(  888    888 . 888    .o  888   888  888    .o  888    Fedora KDE System Build Tool
+`Y888""8o   "888" `Y8bod8P' o888o o888o `Y8bod8P' d888b   by: crilp
+
+EOF
+}
 
 validate_input() {
     local tasks=("$@")
@@ -18,7 +29,7 @@ validate_input() {
     # Validate user input to be a number and between 0 and max_index
     local index
     for index in "${tasks[@]}"; do
-        if ! [[ "$index" =~ ^[0-9]+$ ]] || (( index > max_index )); then
+        if ! [[ "$index" =~ ^(0|[1-9][0-9]*)$ ]] || (( index > max_index )); then
             echo "Invalid task number: $index" >&2
             exit 1
         fi
@@ -31,37 +42,23 @@ show_help() {
     echo "                show help"
     echo "            -v [--version]:"
     echo "                show version"
+    echo "            --nolog:"
+    echo "                no logging"
 }
 
 trap "echo 'Script interrupted. Exiting...'; exit 1" INT
 
-#----------------------------------------------------------
-# Set up logging
-#----------------------------------------------------------
-log_dir="$HOME/.cache/script-logs"
-mkdir -p "$log_dir"
-# Keep only the last 5 log files
-ls -t "$log_dir"/*.log 2>/dev/null | tail -n +6 | xargs -r rm --
-# Make log file
-timestamp=$(date +"%Y-%m-%d_%H-%M-%S")
-log_file="$log_dir/$timestamp.log"
-# Save original stdout/stderr for logging
-exec 3>&1 4>&2
-# Redirect stdout
-exec > >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >> "$log_file") >&3)
-# Redirect stderr
-exec 2> >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >> "$log_file") >&4)
+script_version="3.0"
+do_logging=true
 
-#----------------------------------------------------------
-# Main script start
-#----------------------------------------------------------
 while getopts ":hv-:" opt; do
     case "${opt}" in
         h)
             show_help
             exit 0 ;;
         v)
-            echo "crilp's Nobara setup script ver. $script_version"
+            print_logo
+            echo "ver. $script_version"
             exit 0
             ;;
         -)
@@ -71,14 +68,13 @@ while getopts ":hv-:" opt; do
                     exit 0
                     ;;
                 version)
-                    echo "crilp's Nobara setup script ver. $script_version"
+                    print_logo
+                    echo "ver. $script_version"
                     exit 0
                     ;;
-                :)
-                    echo "Missing argument for --$OPTARG" >&2
-                    exit 1
-                    ;;
-                \?)
+                nolog)
+                    do_logging=false ;;
+                *)
                     echo "Unknown option: --$OPTARG" >&2
                     exit 1
                     ;;
@@ -93,6 +89,34 @@ while getopts ":hv-:" opt; do
             ;;
     esac
 done
+shift $((OPTIND - 1))
+
+#--------------------------------------------------------------------------------------------------------
+# Set up logging
+#--------------------------------------------------------------------------------------------------------
+if [[ "$do_logging" == true ]]; then
+    log_dir="$HOME/.cache/script-logs"
+    if ! [[ -d $log_dir ]]; then
+        mkdir -p "$log_dir"
+    fi
+    # Keep only the last 5 log files
+    ls -t "$log_dir"/*.log 2>/dev/null | tail -n +6 | xargs -r rm --
+    # Make log file
+    timestamp=$(date +"%Y-%m-%d_%H-%M-%S")
+    log_file="$log_dir/$timestamp-$$.log"
+    # Save original stdout/stderr for logging
+    exec 3>&1 4>&2
+    # Redirect stdout
+    exec > >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >> "$log_file") >&3)
+    # Redirect stderr
+    exec 2> >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >> "$log_file") >&4)
+fi
+
+#--------------------------------------------------------------------------------------------------------
+# Main script start
+#--------------------------------------------------------------------------------------------------------
+clear
+print_logo
 
 # Make sure the script is not being run as root, as it may have unintended consequences
 if [ "$EUID" -eq 0 ]; then
@@ -112,8 +136,6 @@ source "$HOME/.dotfiles/run.sh" || {
 }
 run_version
 
-
-# MAIN SCRIPT -----------------------------------------------------------------------------------------------
 # Make sure this is running on Nobara
 echo "This is a custom script for use in Fedora Linux 45 KDE.  I cannot guarantee it will work in other distros."
 
@@ -126,7 +148,7 @@ checkpoint "Are you sure that you want to continue?"
 echo
 
 # Prompt which task checkpoint they would like to run
-task_functions=(
+TASK_FUNCTIONS=(
     all_tasks
     copr_install
     install_packages
@@ -143,7 +165,7 @@ task_functions=(
 echo "Which tasks would you like to execute?"
 echo "Provide the input as a spaced list of numbers or just type 0 for all tasks. (Note: all_tasks does not run post_install)"
 max_index=0
-for task in "${task_functions[@]}"; do
+for task in "${TASK_FUNCTIONS[@]}"; do
     echo "${max_index}) ${task}"
     (( max_index++ ))
 done
@@ -159,9 +181,14 @@ if [[ " ${selected_tasks[*]} " =~ " 0 " ]]; then
     selected_tasks=(0) # only run all_tasks
 fi
 
+selected_tasks=($(printf '%s\n' "${selected_tasks[@]}" | sort -un)) # Remove dups
+
 # Run tasks
 for task_index in "${selected_tasks[@]}"; do
-    "${task_functions[${task_index}]}"
+    "${TASK_FUNCTIONS[$task_index]}" || {
+        echo "Task failed: ${TASK_FUNCTIONS[$task_index]}" >&2
+        exit 1
+    }
 done
 
 echo "Script completed.  Took ${SECONDS} seconds to complete."
