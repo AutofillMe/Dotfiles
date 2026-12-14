@@ -82,45 +82,63 @@ vim.api.nvim_create_user_command("DiffBuf", function()
     end, { buffer = term_buf, silent = true })
 end, { desc = "Diff current buf w/ original" })
 
--- help me with better commit msgs
+-- help me with better commit msgs and better diff
 vim.api.nvim_create_autocmd("FileType", {
-    group = augroup,
     pattern = "gitcommit",
     callback = function()
         local commit_win = vim.api.nvim_get_current_win()
+        vim.wo[commit_win].spell = true
 
-        vim.opt_local.spell = true
+        vim.cmd "rightbelow vsplit"
+        local diff_win = vim.api.nvim_get_current_win()
 
-        vim.cmd "vnew"
-        local help_buf = vim.api.nvim_get_current_buf()
-        local help_win = vim.api.nvim_get_current_win()
-        local help_text = {
-            "Format of the commit message:",
-            "",
-            "<type>(<optional scope>): <subject>",
-            "",
-            "'type' must be one of the following:",
-            "",
-            "    feat: new feature for the user, not a new feature for a build script",
-            "    fix: bug fix for the user, not a fix to a build script",
-            "    docs: changes to the documentation",
-            "    style: formatting, missing semi-colons, etc; no production code change",
-            "    refactor: refactoring production code, eg. renaming a variable",
-            "    test: adding missing tests, refactoring tests; no production code change",
-            "    chore: regular code maintenance and updating grunt tasks etc; no production code change (eg: dotfiles)",
-            "    build: build-related changes, updating build config, dev tools or other changes irrelevant to the user",
-            "    perf: code change that improves performance",
-        }
+        vim.cmd "terminal DELTA_PAGER=cat git diff --cached"
+        vim.cmd "stopinsert"
 
-        vim.api.nvim_buf_set_lines(help_buf, 0, -1, false, help_text)
-
-        vim.wo[help_win].wrap = true
-        vim.wo[help_win].linebreak = true
-        vim.bo[help_buf].buftype = "nofile"
-        vim.bo[help_buf].bufhidden = "wipe"
-        vim.bo[help_buf].modifiable = false
+        vim.wo[diff_win].wrap = true
+        vim.wo[diff_win].linebreak = true
 
         vim.api.nvim_set_current_win(commit_win)
+
+        local help_win = nil
+
+        vim.keymap.set("n", "<leader>ch", function()
+            if help_win and vim.api.nvim_win_is_valid(help_win) then
+                vim.api.nvim_win_close(help_win, true)
+                help_win = nil
+                return
+            end
+
+            vim.cmd "botright new"
+            local help_buf = vim.api.nvim_get_current_buf()
+            help_win = vim.api.nvim_get_current_win()
+            local help_text = {
+                "<type>(<optional scope>): <subject>",
+                "",
+                "'type' must be one of the following:",
+                "",
+                "    feat: new feature for the user, not a new feature for a build script",
+                "    fix: bug fix for the user, not a fix to a build script",
+                "    docs: changes to the documentation",
+                "    style: formatting, missing semi-colons, etc; no production code change",
+                "    refactor: refactoring production code, eg. renaming a variable",
+                "    test: adding missing tests, refactoring tests; no production code change",
+                "    chore: regular code maintenance and updating grunt tasks etc; no production code change (eg: dotfiles)",
+                "    build: build-related changes, updating build config, dev tools or other changes irrelevant to the user",
+                "    perf: code change that improves performance",
+            }
+
+            vim.api.nvim_buf_set_lines(help_buf, 0, -1, false, help_text)
+
+            vim.wo[help_win].wrap = true
+            vim.wo[help_win].linebreak = true
+            vim.bo[help_buf].buftype = "nofile"
+            vim.bo[help_buf].bufhidden = "wipe"
+            vim.bo[help_buf].modifiable = false
+            vim.api.nvim_win_resize(help_win, -1, #help_text)
+
+            vim.api.nvim_set_current_win(commit_win)
+        end, { buffer = true, silent = true, desc = "[C]ommit [H]elp" })
     end,
 })
 

@@ -33,6 +33,3 @@
 
 [rerere]
     enabled = true
-
-[commit]
-    verbose = true
