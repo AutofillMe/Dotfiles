@@ -6,7 +6,7 @@ local function map(mode, lhs, rhs, opts)
   vim.keymap.set(mode, lhs, rhs, options)
 end
 
-map({"n", "v"}, ";", ":")
+map({"n", "v"}, ";", ":", { silent = false })
 
 map("n", "<Esc>", function()
     vim.cmd "nohlsearch"
@@ -40,13 +40,12 @@ map("n", "<A-l>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
 map("n", "<A-h>", ":vertical resize +2<CR>", { desc = "Increase window width" })
 
 -- File Navigation
-map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Smart move line(s) down" })
-map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Smart move line(s) up" })
-map("v", "<Tab>", ">gv", { desc = "Indent selection" })
-map("v", "<S-Tab>", "<gv", { desc = "Unindent selection" })
+map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Smart move line(s) down" })
+map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Smart move line(s) up" })
+map("x", "<Tab>", ">gv", { desc = "Indent selection" })
+map("x", "<S-Tab>", "<gv", { desc = "Unindent selection" })
 map("n", "n", "nzzzv", { desc = "Search stay centered next" })
 map("n", "N", "Nzzzv", { desc = "Search stay centered previous" })
-map("n", "Y", "y$", { desc = "Yank to end of line" })
 
 -- Paste without replace
 map("x", "p", [["_dP]], { desc = "Paste without replace" })
@@ -60,14 +59,14 @@ map("n", "Q", "@@")
 
 -- Blackhole
 map("n", "x", '"_x', { desc = "Cut letter to void" })
-map({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete selection to void" })
+map({ "n", "x" }, "<leader>d", [["_d]], { desc = "Delete selection to void" })
 
 -- Cool tools from @ThePrimeagen
 map(
     "n",
     "<leader>rr",
     [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
-    { desc = "CMD Find and Replace" }
+    { silent = false, desc = "CMD Find and Replace" }
 )
 map("n", "<leader>rx", "<cmd>!chmod +x %<CR>", { desc = "CMD chmod +x <file>" })
 
