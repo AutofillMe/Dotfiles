@@ -1,3 +1,14 @@
+vim.api.nvim_create_autocmd("OptionSet", {
+  pattern = "diff",
+  callback = function()
+    if vim.wo.diff then
+      vim.keymap.set("n", "<leader>gl", "<cmd>diffget LOCAL<CR>", { buffer = true, silent = true, desc = "Diffget [L]OCAL (ours)" })
+      vim.keymap.set("n", "<leader>gr", "<cmd>diffget REMOTE<CR>", { buffer = true, silent = true, desc = "Diffget [R]EMOTE (theirs)" })
+      vim.keymap.set("n", "<leader>gb", "<cmd>diffget BASE<CR>", { buffer = true, silent = true, desc = "Diffget [B]ASE (ancestor)" })
+    end
+  end,
+})
+
 -- Quick vim.pack.update command
 vim.api.nvim_create_user_command("PackUpdate", function(opts)
     if opts.args == "" then

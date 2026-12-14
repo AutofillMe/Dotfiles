@@ -59,6 +59,7 @@ require("which-key").setup {
         { "<leader>r", group = "c[r]ilp Tools" },
         { "<leader>fd", group = "Telescope [D]AP" },
         { "<leader>p", group = "DA[P]" },
+        { "<leader>g", group  = "[G]it" },
     },
 }
 vim.keymap.set("n", "<leader>rw", vim.cmd.WhichKey, { desc = "[W]hichkey all keymaps" })
@@ -74,6 +75,9 @@ require("gitsigns").setup {
 vim.keymap.set("n", "<leader>tb", function()
     require("gitsigns").toggle_current_line_blame()
 end, { desc = "[T]oggle Line [B]lame" })
+vim.keymap.set("n", "<leader>gh", function()
+    require("gitsigns").preview_hunk()
+end, { desc = "[G]it Preview [H]unk" })
 
 -- Highlight colors
 require("nvim-highlight-colors").setup {}
