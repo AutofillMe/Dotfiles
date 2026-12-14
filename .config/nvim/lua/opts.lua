@@ -24,19 +24,18 @@ vim.opt.mouse = ""
 
 -- Indentation
 vim.opt.tabstop = 4
-vim.opt.softtabstop = 4
-vim.opt.shiftwidth = 4
+vim.opt.softtabstop = -1 -- mirrors tabstop
+vim.opt.shiftwidth = 0 -- mirros tabstop
 vim.opt.expandtab = true
 vim.opt.breakindent = true
 
 -- Clipboard
-vim.opt.clipboard = "unnamedplus"
+vim.schedule(function()
+    vim.opt.clipboard = "unnamedplus"
+end)
 
 -- File Handling
-local undodir = vim.fn.stdpath "state" .. "/undo"
 vim.opt.undofile = true
-vim.opt.undodir = undodir
-vim.fn.mkdir(undodir, "p")
 vim.opt.swapfile = false
 
 -- Search
@@ -57,6 +56,7 @@ vim.opt.listchars = {
 }
 vim.opt.fillchars = { eob = " " }
 vim.opt.wrap = false
+vim.opt.linebreak = true
 vim.opt.winborder = "rounded"
 
 -- Scrolling

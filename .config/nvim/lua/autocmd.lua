@@ -1,12 +1,30 @@
+local augroup = vim.api.nvim_create_augroup("UserAutocmds", { clear = true })
+
 vim.api.nvim_create_autocmd("OptionSet", {
-  pattern = "diff",
-  callback = function()
-    if vim.wo.diff then
-      vim.keymap.set("n", "<leader>gl", "<cmd>diffget LOCAL<CR>", { buffer = true, silent = true, desc = "Diffget [L]OCAL (ours)" })
-      vim.keymap.set("n", "<leader>gr", "<cmd>diffget REMOTE<CR>", { buffer = true, silent = true, desc = "Diffget [R]EMOTE (theirs)" })
-      vim.keymap.set("n", "<leader>gb", "<cmd>diffget BASE<CR>", { buffer = true, silent = true, desc = "Diffget [B]ASE (ancestor)" })
-    end
-  end,
+    group = augroup,
+    pattern = "diff",
+    callback = function()
+        if vim.wo.diff then
+            vim.keymap.set(
+                "n",
+                "<leader>gl",
+                "<cmd>diffget LOCAL<CR>",
+                { buffer = true, silent = true, desc = "Diffget [L]OCAL (ours)" }
+            )
+            vim.keymap.set(
+                "n",
+                "<leader>gr",
+                "<cmd>diffget REMOTE<CR>",
+                { buffer = true, silent = true, desc = "Diffget [R]EMOTE (theirs)" }
+            )
+            vim.keymap.set(
+                "n",
+                "<leader>gb",
+                "<cmd>diffget BASE<CR>",
+                { buffer = true, silent = true, desc = "Diffget [B]ASE (ancestor)" }
+            )
+        end
+    end,
 })
 
 -- Quick vim.pack.update command
@@ -66,6 +84,7 @@ end, { desc = "Diff current buf w/ original" })
 
 -- help me with better commit msgs
 vim.api.nvim_create_autocmd("FileType", {
+    group = augroup,
     pattern = "gitcommit",
     callback = function()
         local commit_win = vim.api.nvim_get_current_win()
@@ -107,11 +126,15 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Rember where I was last in a file
 vim.api.nvim_create_autocmd("BufReadPost", {
+    group = augroup,
     desc = "Open file at the last position it was edited earlier",
-    pattern = "*",
-    callback = function()
-        local mark = vim.api.nvim_buf_get_mark(0, '"')
-        local lcount = vim.api.nvim_buf_line_count(0)
+    callback = function(args)
+        local exclude = { gitcommit = true, gitrebase = true }
+        if exclude[vim.bo[args.buf].filetype] or vim.bo[args.buf].buftype ~= "" then
+            return
+        end
+        local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+        local lcount = vim.api.nvim_buf_line_count(args.buf)
         if mark[1] > 0 and mark[1] <= lcount then
             pcall(vim.api.nvim_win_set_cursor, 0, mark)
         end
@@ -120,6 +143,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 
 -- Pretty yank thanks to Kickstart.nvim
 vim.api.nvim_create_autocmd("TextYankPost", {
+    group = augroup,
     desc = "Highlight when yanking (copying) text",
     callback = function()
         vim.hl.hl_op()
@@ -144,6 +168,7 @@ end
 --
 -- See `:help vim.pack-events`
 vim.api.nvim_create_autocmd("PackChanged", {
+    group = augroup,
     callback = function(ev)
         local name = ev.data.spec.name
         local kind = ev.data.kind
@@ -175,6 +200,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 -- Use treesitter based folding when applicable
 vim.api.nvim_create_autocmd("FileType", {
+    group = augroup,
     callback = function(args)
         if pcall(vim.treesitter.start, args.buf) then
             vim.wo[0][0].foldmethod = "expr"
