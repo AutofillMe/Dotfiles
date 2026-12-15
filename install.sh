@@ -34,6 +34,9 @@ on_exit() {
 
     if [ "$exit_code" -eq 0 ]; then
         echo "Script completed.  Took ${SECONDS} seconds to complete."
+    elif [ "$exit_code" -eq 3 ]; then # Special case for post install to close term
+        echo "Script completed.  Took ${SECONDS} seconds to complete."
+        exit 0
     else
         echo "Script exited with an error.  Ran for ${SECONDS}."
     fi

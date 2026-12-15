@@ -218,8 +218,8 @@ cleanup() {
     # Enable Numlock by default
     echo -e '\n[Keyboard]\nNumLock=0\n' >> ~/.config/kcminputrc
     sudo mkdir -p /etc/sddm.conf.d
-    echo -e '[General]\nNumlock=on' | sudo tee /etc/sddm.conf.d/numlock.conf
-    
+    echo -e '[General]\nNumlock=on' | sudo tee /etc/sddm.conf.d/numlock.conf >/dev/null
+
     # Exit and reboot
     echo "Rebooting in 3 seconds..."
     echo "3..."
@@ -274,5 +274,5 @@ post_install() {
     # Remove useless configs
     rm ~/.config/konsolerc
 
-    exit 0
+    exit 3
 }
