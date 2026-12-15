@@ -102,7 +102,7 @@ bindkey -M vicmd 'Y' vi-yank-eol
 
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
-bindkey '^f' autosuggest-accept
+bindkey '^f' forward-char
 bindkey -M viins ' ' magic-space
 bindkey '^xl' clear-screen
 
