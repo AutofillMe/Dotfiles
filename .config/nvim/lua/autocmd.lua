@@ -1,5 +1,6 @@
 local augroup = vim.api.nvim_create_augroup("UserAutocmds", { clear = true })
 
+-- Add keybinds to nvimdiff
 vim.api.nvim_create_autocmd("OptionSet", {
     group = augroup,
     pattern = "diff",
@@ -24,6 +25,14 @@ vim.api.nvim_create_autocmd("OptionSet", {
                 { buffer = true, silent = true, desc = "Diffget [B]ASE (ancestor)" }
             )
         end
+    end,
+})
+
+-- Toggle rnu when entering/exiting insert mode
+vim.api.nvim_create_autocmd({ "InsertEnter", "InsertLeave" }, {
+    group = augroup,
+    callback = function(ev)
+        vim.wo.relativenumber = ev.event == "InsertLeave"
     end,
 })
 
