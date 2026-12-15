@@ -213,9 +213,6 @@ cleanup() {
     echo -e '\n[Keyboard]\nNumLock=0\n' >> ~/.config/kcminputrc
     sudo sed -i 's/^#Numlock=none$/Numlock=on/' /etc/sddm.conf
 
-    # Enable autohide taskbar
-    sudo sed -i 's/^#panelVisibility=0$/panelVisibility=1/' ~/.config/plasmashellrc
-
     # Change plasma to sddm
     sudo systemctl disable plasmalogin.service
     sudo systemctl enable --force sddm.service
