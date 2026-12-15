@@ -97,6 +97,10 @@ vim.api.nvim_create_autocmd("FileType", {
 
         vim.wo[diff_win].wrap = true
         vim.wo[diff_win].linebreak = true
+        vim.wo[diff_win].spell = false
+        vim.wo[diff_win].number = false
+        vim.wo[diff_win].relativenumber = false
+
 
         vim.api.nvim_set_current_win(commit_win)
 
