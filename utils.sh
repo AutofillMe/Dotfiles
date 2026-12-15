@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 utils_version() {
-    echo "utils.sh version 2.1"
+    echo "utils.sh version 2.2"
 }
 
 checkpoint() {
