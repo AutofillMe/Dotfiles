@@ -104,8 +104,6 @@ install_packages() {
 
     cargo install --locked "${cargoInstall[@]}"
 
-    curl -fsSL https://raw.githubusercontent.com/geo-fer/deja/main/install.sh | sh
-
     echo "Done."
 }
 
@@ -236,9 +234,6 @@ cleanup() {
 
 post_install() {
     echo "Running post install stuff..."
-
-    # One time import of history into deja
-    deja import
 
     # Remove bash files
     rm ${HOME}/.bash*

@@ -27,7 +27,6 @@ export MANPAGER="nvim +Man!"
 export EDITOR="nvim"
 export VISUAL="nvim"
 export FZF_DEFAULT_OPTS='--layout=reverse'
-export PATH="$HOME/.local/bin:$PATH"
 
 # Rust Stuff
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
@@ -52,12 +51,9 @@ source "${ZINIT_HOME}/zinit.zsh"
 # Add in PowerLevel10K
 zinit ice depth=1; zinit light romkatv/powerlevel10k
 
-# Add deja
-zinit ice wait lucid depth=1 pick"deja.plugin.zsh"
-zinit light geo-fer/deja
-
 # Add in other zsh plugins
 zinit light zsh-users/zsh-completions
+zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
 zinit light zsh-users/zsh-syntax-highlighting
 
@@ -105,7 +101,6 @@ bindkey '^n' history-search-forward
 bindkey '^f' forward-char
 bindkey -M viins ' ' magic-space
 bindkey '^xl' clear-screen
-bindkey '^ ' fzf-tab-complete
 
 # History
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
