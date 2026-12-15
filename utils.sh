@@ -215,7 +215,8 @@ cleanup() {
 
     # Enable Numlock by default
     echo -e '\n[Keyboard]\nNumLock=0\n' >> ~/.config/kcminputrc
-    sudo sed -i 's/^#Numlock=none$/Numlock=on/' /etc/sddm.conf.d/numlock.conf
+    sudo mkdir -p /etc/sddm.conf.d
+    echo -e '[General]\nNumlock=on' | sudo tee /etc/sddm.conf.d/numlock.conf
     
     # Exit and reboot
     echo "Rebooting in 3 seconds..."
