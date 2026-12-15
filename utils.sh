@@ -21,8 +21,7 @@ checkpoint() {
     done
 }
 
-TASK_FUNCTIONS=(
-    all_tasks
+TASKS=(
     copr_install
     install_packages
     nerd_font_install
@@ -35,10 +34,7 @@ TASK_FUNCTIONS=(
     post_install
 )
 
-all_tasks() {
-    # All tasks placeholder
-    echo "Running all tasks..."
-    sleep 1
+ALL_TASKS=(
     copr_install
     install_packages
     nerd_font_install
@@ -48,7 +44,7 @@ all_tasks() {
     tealdeer_update
     run_stow
     cleanup
-}
+)
 
 copr_install() {
     echo "Adding needed COPR repos..."

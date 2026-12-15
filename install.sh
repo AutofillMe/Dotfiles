@@ -18,29 +18,6 @@ print_logo() {
     printf '%b\n' "\033[38;2;128;86;255m  \`Y888\"\"8o \"888\" \`Y8bod8P' o888o o888o \`Y8bod8P' d888b\033[0m     by: crilp"
 }
 
-validate_input() {
-    local tasks=("$@")
-    
-    # Last arg is the index count, pop and assign to own var
-    local max_index="${tasks[-1]}"
-    tasks=("${tasks[@]:0:$(( ${#tasks[@]} - 1 ))}") # Re-index array
-
-    # Check if user selected any tasks at all
-    if [ ${#tasks[@]} -eq 0 ]; then
-        echo "No tasks selected. Exiting..." >&2
-        exit 1
-    fi
-
-    # Validate user input to be a number and between 0 and max_index
-    local index
-    for index in "${tasks[@]}"; do
-        if ! [[ "$index" =~ ^(0|[1-9][0-9]*)$ ]] || (( index > max_index )); then
-            echo "Invalid task number: $index" >&2
-            exit 1
-        fi
-    done
-}
-
 show_help() {
     echo "Usage: install.sh"
     echo "            -h [--help]:"
@@ -53,7 +30,7 @@ show_help() {
 
 trap "echo 'Script interrupted. Exiting...'; exit 1" INT
 
-script_version="3.2.2"
+script_version="3.4"
 do_logging=true
 
 while getopts ":hv-:" opt; do
@@ -155,29 +132,43 @@ echo
 # Prompt which task checkpoint they would like to run
 echo "Which tasks would you like to execute?"
 echo "Provide the input as a spaced list of numbers or just type 0 for all tasks. (Note: all_tasks does not run post_install)"
-max_index=0
-for task in "${TASK_FUNCTIONS[@]}"; do
-    echo "${max_index}) ${task}"
-    (( max_index++ ))
+echo
+echo "0) All tasks"
+
+for i in "${!TASKS[@]}"; do
+    task="${TASKS[$i]}"
+    printf "%d) %s\n" "$((i + 1))" "$task"
 done
-(( max_index-- )) # Retain zero-indexed count
+
 printf "Enter your choice: "
 read -r -a selected_tasks
 
-# Validate input: check if it's a number between 0 and max_index (set above)
-validate_input "${selected_tasks[@]}" "$max_index"
-
-# If user selects 0 and other tasks, changes selected task to just 0 to reduce redundancy
-if [[ " ${selected_tasks[*]} " =~ " 0 " ]]; then
-    selected_tasks=(0) # only run all_tasks
+if [[ ${#selected_tasks[@]} -eq 0 ]]; then
+    echo "No tasks selected.  Exiting..." >&2
+    exit 1
 fi
 
-selected_tasks=($(printf '%s\n' "${selected_tasks[@]}" | sort -un)) # Remove dups
+for index in "${selected_tasks[@]}"; do
+    if ! [[ "$index" =~ ^(0|[1-9][0-9]*)$ ]] || (( index > ${#TASKS[@]} )); then
+        echo "Invalid task number: $index" >&2
+        exit 1
+    fi
+done
 
-# Run tasks
-for task_index in "${selected_tasks[@]}"; do
-    "${TASK_FUNCTIONS[$task_index]}" || {
-        echo "Task failed: ${TASK_FUNCTIONS[$task_index]}" >&2
+selected_tasks=($(printf '%s\n' "${selected_tasks[@]}" | sort -un)) # Remove dups and keep in order
+
+if [[ " ${selected_tasks[*]} " =~ " 0 " ]]; then
+    tasks_to_run=("${ALL_TASKS[@]}")
+else
+    tasks_to_run=()
+    for index in "${selected_tasks[@]}";do
+        tasks_to_run+=("${TASKS[$((index - 1))]}")
+    done
+fi
+
+for task in "${tasks_to_run[@]}"; do
+    "$task" || {
+        echo "Task failed: $task" >&2
         exit 1
     }
 done
