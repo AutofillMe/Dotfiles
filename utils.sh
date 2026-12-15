@@ -209,14 +209,14 @@ cleanup() {
     # Disable mouse shake
     echo -e '\n[Plugins]\nshakecursorEnabled=false\n' >> ~/.config/kwinrc
 
-    # Enable Numlock by default
-    echo -e '\n[Keyboard]\nNumLock=0\n' >> ~/.config/kcminputrc
-    sudo sed -i 's/^#Numlock=none$/Numlock=on/' /etc/sddm.conf
-
     # Change plasma to sddm
     sudo systemctl disable plasmalogin.service
     sudo systemctl enable --force sddm.service
 
+    # Enable Numlock by default
+    echo -e '\n[Keyboard]\nNumLock=0\n' >> ~/.config/kcminputrc
+    sudo sed -i 's/^#Numlock=none$/Numlock=on/' /etc/sddm.conf.d/numlock.conf
+    
     # Exit and reboot
     echo "Rebooting in 3 seconds..."
     echo "3..."
