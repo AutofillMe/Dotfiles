@@ -107,7 +107,7 @@ bindkey -M viins ' ' magic-space
 bindkey '^xl' clear-screen
 
 # History
-HISTFILE="$XDG_STATE_HOME/zsh/history"
+export HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=10000
 SAVEHIST=10000
 
