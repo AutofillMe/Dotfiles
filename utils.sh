@@ -268,4 +268,6 @@ post_install() {
 
     # Remove useless configs
     rm ~/.config/konsolerc
+
+    exit 0
 }

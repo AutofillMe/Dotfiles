@@ -29,7 +29,18 @@ show_help() {
     echo "                no logging"
 }
 
+on_exit() {
+    local exit_code=$?
+
+    if [ "$exit_code" -eq 0 ]; then
+        echo "Script completed.  Took ${SECONDS} seconds to complete."
+    else
+        echo "Script exited with an error.  Ran for ${SECONDS}."
+    fi
+}
+
 trap "echo 'Script interrupted. Exiting...'; exit 1" INT
+trap on_exit EXIT
 
 script_version="3.4.1"
 do_logging=true
@@ -174,5 +185,3 @@ for task in "${tasks_to_run[@]}"; do
         exit 1
     }
 done
-
-echo "Script completed.  Took ${SECONDS} seconds to complete."
