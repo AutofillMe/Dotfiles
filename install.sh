@@ -144,7 +144,7 @@ echo
 
 # Prompt which task checkpoint they would like to run
 echo "Which tasks would you like to execute?"
-echo "Provide the input as a spaced list of numbers or just type 0 for all tasks. (Note: all_tasks does not run post_install)"
+echo "Provide the input as a spaced list of numbers or just type 0 for all tasks. (Note: All tasks does not run post_install)"
 echo
 echo "0) All tasks"
 
