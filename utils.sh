@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 utils_version() {
-    echo "utils.sh version 2.2"
+    echo "utils.sh version 2.3"
 }
 
 checkpoint() {
@@ -56,7 +56,7 @@ copr_install() {
 
 install_packages() {
     echo "Installing Packages..."
-    
+
     # Install cli tools and packages via dnf
     dnfInstall=(
         fzf
@@ -101,9 +101,11 @@ install_packages() {
         dysk
         tealdeer
     )
-    
+
     cargo install --locked "${cargoInstall[@]}"
-    
+
+    curl -fsSL https://raw.githubusercontent.com/geo-fer/deja/main/install.sh | sh
+
     echo "Done."
 }
 
@@ -233,7 +235,10 @@ cleanup() {
 
 post_install() {
     echo "Running post install stuff..."
-    
+
+    # One time import of history into deja
+    deja import
+
     # Remove bash files
     rm ${HOME}/.bash*
 
@@ -241,7 +246,7 @@ post_install() {
     if [[ -f "$HOME"/.zcompdump ]]; then
         rm "$HOME"/.zcompdump
     fi
-    
+
     # Goodbye stuff I dont want
     dnfRemove=(
         neochat
@@ -256,7 +261,7 @@ post_install() {
         firefox
         kpat
     )
-    
+
     sudo dnf remove -y "${dnfRemove[@]}"
 
     # Install glow

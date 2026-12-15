@@ -27,6 +27,7 @@ export MANPAGER="nvim +Man!"
 export EDITOR="nvim"
 export VISUAL="nvim"
 export FZF_DEFAULT_OPTS='--layout=reverse'
+export PATH="$HOME/.local/bin:$PATH"
 
 # Rust Stuff
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
@@ -51,9 +52,12 @@ source "${ZINIT_HOME}/zinit.zsh"
 # Add in PowerLevel10K
 zinit ice depth=1; zinit light romkatv/powerlevel10k
 
-# Add in zsh plugins
+# Add deja
+zinit ice wait lucid depth=1 pick"deja.plugin.zsh"
+zinit light geo-fer/deja
+
+# Add in other zsh plugins
 zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
 zinit light zsh-users/zsh-syntax-highlighting
 
@@ -68,7 +72,7 @@ autoload -Uz compinit
 if [[ ! -d $XDG_CACHE_HOME/zsh ]]; then
    mkdir -p "$XDG_CACHE_HOME"/zsh
 fi
-if [[ -n $ZDOTDIR && -f "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION" ]]; then
+if [[ -f "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION" ]]; then
   compinit -C -d "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
 else
   compinit -d "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
