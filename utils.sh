@@ -22,17 +22,17 @@ checkpoint() {
 }
 
 TASK_FUNCTIONS=(
-all_tasks
-copr_install
-install_packages
-nerd_font_install
-font_check
-logout_delay
-neovim_prep
-tealdeer_update
-run_stow
-cleanup
-post_install
+    all_tasks
+    copr_install
+    install_packages
+    nerd_font_install
+    font_check
+    logout_delay
+    neovim_prep
+    tealdeer_update
+    run_stow
+    cleanup
+    post_install
 )
 
 all_tasks() {
