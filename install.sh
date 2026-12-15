@@ -41,7 +41,7 @@ while getopts ":hv-:" opt; do
             exit 0 ;;
         v)
             print_logo
-            echo -e "  ver. $script_version"
+            echo "  ver. $script_version"
             exit 0
             ;;
         -)
@@ -52,7 +52,7 @@ while getopts ":hv-:" opt; do
                     ;;
                 version)
                     print_logo
-                    echo -e "  ver. $script_version"
+                    echo "  ver. $script_version"
                     exit 0
                     ;;
                 nolog)
@@ -100,6 +100,7 @@ fi
 #--------------------------------------------------------------------------------------------------------
 clear
 print_logo
+echo -e "  ver. $script_version\n"
 
 # Make sure the script is not being run as root, as it may have unintended consequences
 if [ "$EUID" -eq 0 ]; then
