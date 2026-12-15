@@ -104,7 +104,14 @@ require("twilight").setup {
     dimming = {
         alpha = 0.5,
     },
-    context = 5,
+        context = 7,
+    treesitter = true,
+    expand = {
+        "function",
+        "method",
+        "table",
+        "if_statement",
+    }
 }
 vim.keymap.set("n", "<leader>tw", function()
     require("twilight").toggle()
