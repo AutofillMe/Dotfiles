@@ -105,6 +105,7 @@ bindkey '^n' history-search-forward
 bindkey '^f' forward-char
 bindkey -M viins ' ' magic-space
 bindkey '^xl' clear-screen
+bindkey '^ ' fzf-tab-complete
 
 # History
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
