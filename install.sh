@@ -50,40 +50,43 @@ do_logging=true
 
 while getopts ":hv-:" opt; do
     case "${opt}" in
-        h)
+    h)
+        show_help
+        exit 0
+        ;;
+    v)
+        print_logo
+        echo "  ver. $script_version"
+        exit 0
+        ;;
+    -)
+        case ${OPTARG} in
+        help)
             show_help
-            exit 0 ;;
-        v)
+            exit 0
+            ;;
+        version)
             print_logo
             echo "  ver. $script_version"
             exit 0
             ;;
-        -)
-            case ${OPTARG} in
-                help)
-                    show_help
-                    exit 0
-                    ;;
-                version)
-                    print_logo
-                    echo "  ver. $script_version"
-                    exit 0
-                    ;;
-                nolog)
-                    do_logging=false ;;
-                *)
-                    echo "Unknown option: --$OPTARG" >&2
-                    exit 1
-                    ;;
-            esac ;;
-        :)
-            echo "Missing argument for -$OPTARG" >&2
+        nolog)
+            do_logging=false
+            ;;
+        *)
+            echo "Unknown option: --$OPTARG" >&2
             exit 1
             ;;
-        \?)
-            echo "Unknown option: -$OPTARG" >&2
-            exit 1
-            ;;
+        esac
+        ;;
+    :)
+        echo "Missing argument for -$OPTARG" >&2
+        exit 1
+        ;;
+    \?)
+        echo "Unknown option: -$OPTARG" >&2
+        exit 1
+        ;;
     esac
 done
 shift $((OPTIND - 1))
@@ -104,9 +107,9 @@ if [[ "$do_logging" == true ]]; then
     # Save original stdout/stderr for logging
     exec 3>&1 4>&2
     # Redirect stdout
-    exec > >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >> "$log_file") >&3)
+    exec > >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >>"$log_file") >&3)
     # Redirect stderr
-    exec 2> >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >> "$log_file") >&4)
+    exec 2> >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >>"$log_file") >&4)
 fi
 
 #--------------------------------------------------------------------------------------------------------
@@ -165,7 +168,7 @@ if [[ ${#selected_tasks[@]} -eq 0 ]]; then
 fi
 
 for index in "${selected_tasks[@]}"; do
-    if ! [[ "$index" =~ ^(0|[1-9][0-9]*)$ ]] || (( index > ${#TASKS[@]} )); then
+    if ! [[ "$index" =~ ^(0|[1-9][0-9]*)$ ]] || ((index > ${#TASKS[@]})); then
         echo "Invalid task number: $index" >&2
         exit 1
     fi
@@ -177,7 +180,7 @@ if [[ " ${selected_tasks[*]} " =~ " 0 " ]]; then
     tasks_to_run=("${ALL_TASKS[@]}")
 else
     tasks_to_run=()
-    for index in "${selected_tasks[@]}";do
+    for index in "${selected_tasks[@]}"; do
         tasks_to_run+=("${TASKS[$((index - 1))]}")
     done
 fi

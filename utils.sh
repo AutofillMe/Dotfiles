@@ -14,9 +14,9 @@ checkpoint() {
         printf "%s [y/n]: " "$1"
         read -r answer || return 1
         case $answer in
-            [Yy]*) return 0 ;;
-            [Nn]*) exit 1 ;;
-            *) echo "Please answer Y/y for Yes or N/n for No" >&2 ;;
+        [Yy]*) return 0 ;;
+        [Nn]*) exit 1 ;;
+        *) echo "Please answer Y/y for Yes or N/n for No" >&2 ;;
         esac
     done
 }
@@ -140,7 +140,7 @@ font_check() {
     fi
 
     # Check if the font installed
-    if (( count > 4 )); then
+    if ((count > 4)); then
         echo "OK: Found $count NerdFont entries."
     else
         echo "ERROR: Expected >4 NerdFont entries, found $count." >&2
@@ -204,17 +204,17 @@ cleanup() {
     chsh -s /usr/bin/zsh
 
     # Disable bouncing KDE cursor
-    echo -e '\n[BusyCursorSettings]\nBouncing=false\n\n[FeedbackStyle]\nBusyCursor=false' >> ~/.config/klaunchrc
+    echo -e '\n[BusyCursorSettings]\nBouncing=false\n\n[FeedbackStyle]\nBusyCursor=false' >>~/.config/klaunchrc
 
     # Disable mouse shake
-    echo -e '\n[Plugins]\nshakecursorEnabled=false\n' >> ~/.config/kwinrc
+    echo -e '\n[Plugins]\nshakecursorEnabled=false\n' >>~/.config/kwinrc
 
     # Change plasma to sddm
     sudo systemctl disable plasmalogin.service
     sudo systemctl enable --force sddm.service
 
     # Enable Numlock by default
-    echo -e '\n[Keyboard]\nNumLock=0\n' >> ~/.config/kcminputrc
+    echo -e '\n[Keyboard]\nNumLock=0\n' >>~/.config/kcminputrc
     sudo mkdir -p /var/lib/sddm/.config
     echo -e '[Keyboard]\nNumlock=0' | sudo tee /var/lib/sddm/.config/kcminputrc >/dev/null
     sudo chown -R sddm:sddm /var/lib/sddm/.config
