@@ -153,6 +153,7 @@ local tools = {
     "stylua",
     "clang-format",
     "commitlint",
+    "shfmt",
 }
 
 require("mason").setup {}

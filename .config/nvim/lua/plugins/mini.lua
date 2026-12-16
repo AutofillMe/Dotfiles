@@ -10,13 +10,13 @@ require("mini.ai").setup {
             i = "@function.inner",
         },
         o = require("mini.ai").gen_spec.treesitter {
-            a = { "@conditional.outer", "@loop.outer" },
-            i = { "@conditional.inner", "@loop.inner" },
+            a = { "@block.outer", "@conditional.outer", "@loop.outer" },
+            i = { "@block.inner", "@conditional.inner", "@loop.inner" },
         },
-    },
-    mappings = {
-        around_next = "aa",
-        inside_next = "ii",
+        c = require("mini.ai").gen_spec.treesitter {
+            a = "@class.outer",
+            i = "@class.inner",
+        },
     },
     n_lines = 500,
 }
@@ -28,3 +28,4 @@ require("mini.cmdline").setup {
     },
 }
 require("mini.starter").setup()
+require("mini.comment").setup()

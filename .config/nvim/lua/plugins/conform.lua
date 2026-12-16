@@ -5,6 +5,7 @@ require("conform").setup {
         json = { "jq" },
         c = { "clang_format" },
         cpp = { "clang_format" },
+        sh = { "shfmt" },
     },
 }
 
