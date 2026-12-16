@@ -104,6 +104,13 @@ install_packages() {
 
     cargo install --locked "${cargoInstall[@]}"
 
+    # Install glow
+    if [[ $(uname -m) == "arm64" || $(uname -m) == "aarch64" ]]; then
+        sudo dnf install $(curl -s https://api.github.com/repos/charmbracelet/glow/releases/latest | rg -oP '"browser_download_url": "\K[^"]*aarch64\.rpm') -y
+    else
+        sudo dnf install $(curl -s https://api.github.com/repos/charmbracelet/glow/releases/latest | rg -oP '"browser_download_url": "\K[^"]*x86_64\.rpm') -y
+    fi
+
     echo "Done."
 }
 
@@ -259,13 +266,6 @@ post_install() {
     )
 
     sudo dnf remove -y "${dnfRemove[@]}"
-
-    # Install glow
-    if [[ $(uname -m) == "arm64" || $(uname -m) == "aarch64" ]]; then
-        sudo dnf install $(curl -s https://api.github.com/repos/charmbracelet/glow/releases/latest | rg -oP '"browser_download_url": "\K[^"]*aarch64\.rpm') -y
-    else
-        sudo dnf install $(curl -s https://api.github.com/repos/charmbracelet/glow/releases/latest | rg -oP '"browser_download_url": "\K[^"]*x86_64\.rpm') -y
-    fi
 
     # Remove useless configs
     rm ~/.config/konsolerc
