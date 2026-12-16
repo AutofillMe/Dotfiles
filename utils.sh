@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 utils_version() {
-    echo "utils.sh version 3.0"
+    echo "utils.sh version 3.1"
 }
 
 checkpoint() {
@@ -30,20 +30,7 @@ TASKS=(
     neovim_prep
     tealdeer_update
     run_stow
-    cleanup
-    post_install
-)
-
-ALL_TASKS=(
-    copr_install
-    install_packages
-    nerd_font_install
-    font_check
-    logout_delay
-    neovim_prep
-    tealdeer_update
-    run_stow
-    cleanup
+    misc_configs
 )
 
 copr_install() {
@@ -197,7 +184,7 @@ run_stow() {
     echo "Done."
 }
 
-cleanup() {
+misc_configs() {
     echo "Running final cleanup..."
 
     # Install flatpaks to replace removed packages
@@ -211,23 +198,23 @@ cleanup() {
     chsh -s /usr/bin/zsh
 
     # Disable bouncing KDE cursor
-    echo -e '\n[BusyCursorSettings]\nBouncing=false\n\n[FeedbackStyle]\nBusyCursor=false' >>~/.config/klaunchrc
+    echo -e '\n[BusyCursorSettings]\nBouncing=false\n\n[FeedbackStyle]\nBusyCursor=false' >> ~/.config/klaunchrc
 
     # Disable mouse shake
-    echo -e '\n[Plugins]\nshakecursorEnabled=false\n' >>~/.config/kwinrc
+    echo -e '\n[Plugins]\nshakecursorEnabled=false\n' >> ~/.config/kwinrc
 
     # Change plasma to sddm
     sudo systemctl disable plasmalogin.service
     sudo systemctl enable --force sddm.service
 
     # Enable Numlock by default
-    echo -e '\n[Keyboard]\nNumLock=0\n' >>~/.config/kcminputrc
+    echo -e '\n[Keyboard]\nNumLock=0\n' >> ~/.config/kcminputrc
     sudo mkdir -p /var/lib/sddm/.config
     echo -e '[Keyboard]\nNumlock=0' | sudo tee /var/lib/sddm/.config/kcminputrc >/dev/null
     sudo chown -R sddm:sddm /var/lib/sddm/.config
 
     # Schedule post_install to run upon reboot
-    echo "source $(realpath ${BASH_SOURCE[0]}); post_install" >> ~/.zshrc
+    echo "source $(realpath ${BASH_SOURCE[0]}); post_install_cleanup" >> ~/.zshrc
 
     # Exit and reboot
     echo "Rebooting in 3 seconds..."
@@ -242,8 +229,8 @@ cleanup() {
     reboot
 }
 
-post_install() {
-    echo "Running post install stuff..."
+post_install_cleanup() {
+    echo "Running post install cleanup..."
 
     # Remove bash files
     rm ${HOME}/.bash*
@@ -274,7 +261,7 @@ post_install() {
     rm ~/.config/konsolerc
 
     # Clear the autorun post_install
-    sed -i '/post_install/d' ~/.zshrc
+    sed -i '/post_install_cleanup/d' ~/.zshrc
 
     exit 3
 }

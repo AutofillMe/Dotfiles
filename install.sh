@@ -36,6 +36,8 @@ on_exit() {
         echo "Script completed.  Took ${SECONDS} seconds to complete."
     elif [ "$exit_code" -eq 3 ]; then # Special case for post install to close term
         echo "Script completed.  Took ${SECONDS} seconds to complete."
+        echo "Closing terminal.  Please reopen it again."
+        sleep 4
         exit 0
     else
         echo "Script exited with an error.  Ran for ${SECONDS}."
@@ -45,7 +47,7 @@ on_exit() {
 trap "echo 'Script interrupted. Exiting...'; exit 1" INT
 trap on_exit EXIT
 
-script_version="3.4.1"
+script_version="3.4.2"
 do_logging=true
 
 while getopts ":hv-:" opt; do
@@ -177,7 +179,7 @@ done
 selected_tasks=($(printf '%s\n' "${selected_tasks[@]}" | sort -un)) # Remove dups and keep in order
 
 if [[ " ${selected_tasks[*]} " =~ " 0 " ]]; then
-    tasks_to_run=("${ALL_TASKS[@]}")
+    tasks_to_run=("${TASKS[@]}")
 else
     tasks_to_run=()
     for index in "${selected_tasks[@]}"; do
