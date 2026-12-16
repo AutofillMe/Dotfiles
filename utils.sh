@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 utils_version() {
-    echo "utils.sh version 3.1"
+    echo "utils.sh version 3.2"
 }
 
 checkpoint() {
@@ -98,6 +98,10 @@ install_packages() {
         sudo dnf install $(curl -s https://api.github.com/repos/charmbracelet/glow/releases/latest | rg -oP '"browser_download_url": "\K[^"]*x86_64\.rpm') -y
     fi
 
+    # Install flatpaks
+    flatpak install app.zen_browser.zen -y
+    flatpak install io.missioncenter.MissionCenter -y
+
     echo "Done."
 }
 
@@ -186,10 +190,6 @@ run_stow() {
 
 misc_configs() {
     echo "Running final cleanup..."
-
-    # Install flatpaks to replace removed packages
-    flatpak install app.zen_browser.zen -y
-    flatpak install io.missioncenter.MissionCenter -y
 
     # Select new defaults
     kcmshell6 componentchooser
