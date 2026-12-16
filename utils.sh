@@ -189,7 +189,7 @@ run_stow() {
 }
 
 misc_configs() {
-    echo "Running final cleanup..."
+    echo "Running final misc configs..."
 
     # Select new defaults
     kcmshell6 componentchooser
