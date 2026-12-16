@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 utils_version() {
-    echo "utils.sh version 2.3"
+    echo "utils.sh version 3.0"
 }
 
 checkpoint() {
@@ -226,6 +226,9 @@ cleanup() {
     echo -e '[Keyboard]\nNumlock=0' | sudo tee /var/lib/sddm/.config/kcminputrc >/dev/null
     sudo chown -R sddm:sddm /var/lib/sddm/.config
 
+    # Schedule post_install to run upon reboot
+    echo "source $(realpath ${BASH_SOURCE[0]}); post_install" >> ~/.zshrc
+
     # Exit and reboot
     echo "Rebooting in 3 seconds..."
     echo "3..."
@@ -269,6 +272,9 @@ post_install() {
 
     # Remove useless configs
     rm ~/.config/konsolerc
+
+    # Clear the autorun post_install
+    sed -i '/post_install/d' ~/.zshrc
 
     exit 3
 }
