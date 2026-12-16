@@ -44,7 +44,7 @@ on_exit() {
     fi
 }
 
-trap "echo 'Script interrupted. Exiting...'; exit 1" INT
+trap "echo 'Script interrupted. Exiting...'; sleep 1; exit 1" INT
 trap on_exit EXIT
 
 script_version="3.4.2"
@@ -131,6 +131,10 @@ fi
 # Set user home directory and validates by printing to terminal
 echo "Running as user: $USER"
 echo "Home directory: $HOME"
+echo "This is a custom script for use in Fedora Linux 45 KDE.  I cannot guarantee it will work in other distros."
+if ! command -v dnf &>/dev/null; then
+    echo "Could not find command: dnf.  This will break many of the tasks in this script."
+fi
 
 # Source all functions
 source "$HOME/.dotfiles/utils.sh" || {
@@ -139,23 +143,14 @@ source "$HOME/.dotfiles/utils.sh" || {
 }
 utils_version
 
-# Make sure this is running on Nobara
-echo "This is a custom script for use in Fedora Linux 45 KDE.  I cannot guarantee it will work in other distros."
-
-if ! command -v dnf &>/dev/null; then
-    echo "Could not find command: dnf.  This will break many of the tasks in this script."
-fi
-
 checkpoint "Are you sure that you want to continue?"
 
 echo
-
-# Prompt which task checkpoint they would like to run
 echo "Which tasks would you like to execute?"
-echo "Provide the input as a spaced list of numbers or just type 0 for all tasks. (Note: All tasks does not run post_install)"
+echo "Provide the input as a spaced list of numbers or just type 0 for all tasks."
 echo
 echo "0) All tasks"
-
+# list out tasks
 for i in "${!TASKS[@]}"; do
     task="${TASKS[$i]}"
     printf "%d) %s\n" "$((i + 1))" "$task"
@@ -164,6 +159,7 @@ done
 printf "Enter your choice: "
 read -r -a selected_tasks
 
+# Validate selected tasks
 if [[ ${#selected_tasks[@]} -eq 0 ]]; then
     echo "No tasks selected.  Exiting..." >&2
     exit 1
@@ -176,6 +172,7 @@ for index in "${selected_tasks[@]}"; do
     fi
 done
 
+# Sort and run selected tasks
 selected_tasks=($(printf '%s\n' "${selected_tasks[@]}" | sort -un)) # Remove dups and keep in order
 
 if [[ " ${selected_tasks[*]} " =~ " 0 " ]]; then
