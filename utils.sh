@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 utils_version() {
-    echo "utils.sh version 3.3"
+    echo "utils.sh version 3.4"
 }
 
 checkpoint() {
@@ -216,17 +216,7 @@ misc_configs() {
     # Schedule post_install to run upon reboot
     echo "source $(realpath ${BASH_SOURCE[0]}); post_install_cleanup" >> ~/.zshrc
 
-    # Exit and reboot
-    echo "Rebooting in 3 seconds..."
-    echo "3..."
-    sleep 1
-    echo "2..."
-    sleep 1
-    echo "1..."
-    sleep 1
-    echo "Rebooting..."
-    sleep 1
-    reboot
+    echo "Done."
 }
 
 post_install_cleanup() {

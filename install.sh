@@ -59,8 +59,9 @@ on_exit() {
 trap "echo 'Script interrupted. Exiting...'; sleep 1; exit 1" INT
 trap on_exit EXIT
 
-script_version="3.5.2"
+script_version="3.5.3"
 do_logging="all"
+do_reboot="false"
 
 while getopts ":hv-:" opt; do
     case "${opt}" in
@@ -73,6 +74,9 @@ while getopts ":hv-:" opt; do
         echo "  ver. $script_version"
         exit 4
         ;;
+    r)
+        do_reboot="true"
+        ;;
     -)
         case "${OPTARG}" in
         help)
@@ -83,6 +87,9 @@ while getopts ":hv-:" opt; do
             print_logo
             echo "  ver. $script_version"
             exit 4
+            ;;
+        reboot)
+            do_reboot="true"
             ;;
         do-logging=*)
             do_logging="${OPTARG#*=}"
@@ -216,3 +223,20 @@ for task in "${tasks_to_run[@]}"; do
         exit 1
     }
 done
+
+if [[ "$do_reboot"  == "true" ]]; then
+    echo "Rebooting in 3 seconds..."
+    echo "3..."
+    sleep 1
+    echo "2..."
+    sleep 1
+    echo "1..."
+    sleep 1
+    echo "Rebooting..."
+    sleep 1
+    reboot
+elif [[ " ${selected_tasks[*]} " =~ " 0 " ]]; then
+    echo -e "\nLots of changes were made.\nPlease reboot when convenient.\n"
+fi
+
+exit 0
