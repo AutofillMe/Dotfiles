@@ -21,12 +21,12 @@ print_logo() {
 
 show_help() {
     echo "Usage: install.sh"
-    echo "            -h [--help]:"
+    echo "            -h [--help]"
     echo "                show help"
-    echo "            -v [--version]:"
+    echo "            -v [--version]"
     echo "                show version"
-    echo "            --nolog:"
-    echo "                no logging"
+    echo "            --do-logging=<opt>"
+    echo "                opt: all(default), err, none"
 }
 
 on_exit() {
@@ -42,7 +42,7 @@ on_exit() {
     elif [ "$exit_code" -eq 4 ]; then
         echo
     else
-        echo "Script exited with an error.  Ran for ${SECONDS}."
+        echo "Script exited with an error.  Ran for ${SECONDS}." >&2
     fi
 }
 
@@ -50,7 +50,7 @@ trap "echo 'Script interrupted. Exiting...'; sleep 1; exit 1" INT
 trap on_exit EXIT
 
 script_version="3.4.3"
-do_logging=true
+do_logging="all"
 
 while getopts ":hv-:" opt; do
     case "${opt}" in
@@ -74,8 +74,8 @@ while getopts ":hv-:" opt; do
             echo "  ver. $script_version"
             exit 4
             ;;
-        nolog)
-            do_logging=false
+        do-logging=*)
+            do_logging="${OPTARG#*=}"
             ;;
         *)
             echo "Unknown option: --$OPTARG" >&2
@@ -98,7 +98,12 @@ shift $((OPTIND - 1))
 #--------------------------------------------------------------------------------------------------------
 # Set up logging
 #--------------------------------------------------------------------------------------------------------
-if [[ "$do_logging" == true ]]; then
+if ! [[ " $do_logging " =~ " none " ]] && ! [[ " $do_logging " =~ " all " ]] && ! [[ " $do_logging " =~ " err " ]]; then
+    echo "Unknown argument for --do-logging: $do_logging" >&2
+    exit 4
+fi
+
+if ! [[ " $do_logging " =~ " none " ]]; then
     log_dir="$HOME/.cache/script-logs"
     if ! [[ -d $log_dir ]]; then
         mkdir -p "$log_dir"
@@ -110,8 +115,10 @@ if [[ "$do_logging" == true ]]; then
     log_file="$log_dir/$timestamp-$$.log"
     # Save original stdout/stderr for logging
     exec 3>&1 4>&2
-    # Redirect stdout
-    exec > >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >>"$log_file") >&3)
+    if ! [[ " $do_logging " =~ " err " ]]; then
+        # Redirect stdout
+        exec > >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >>"$log_file") >&3)
+    fi
     # Redirect stderr
     exec 2> >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >>"$log_file") >&4)
 fi
