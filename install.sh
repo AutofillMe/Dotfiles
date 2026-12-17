@@ -49,7 +49,7 @@ on_exit() {
 trap "echo 'Script interrupted. Exiting...'; sleep 1; exit 1" INT
 trap on_exit EXIT
 
-script_version="3.4.2"
+script_version="3.4.3"
 do_logging=true
 
 while getopts ":hv-:" opt; do
