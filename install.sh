@@ -11,11 +11,11 @@
 print_logo() {
     printf '\n\n'
     printf '%b\n' "\033[38;2;173;146;255m              ,             oooo   o8o\033[0m"
-    printf '%b\n' "\033[38;2;173;146;255m            ,o8             \`888   \`\"'"
+    printf '%b\n' "\033[38;2;173;146;255m            ,o8             \`888   \`\"'\033[0m"
     printf '%b\n' "\033[38;2;157;124;255m   .oooo. .o888oo  .ooooo.   888  oooo   .ooooo.  oooo d8b\033[0m"
     printf '%b\n' "\033[38;2;157;124;255m  \`P  )88b  888   d88' \`88b  888  \`888  d88' \`88b \`888\"\"8P\033[0m"
     printf '%b\n' "\033[38;2;144;107;255m   .oP\"888  888   888ooo888  888   888  888ooo888  888\033[0m"
-    printf '%b\n' "\033[38;2;144;107;255m  d8(  888  888 . 888    .o  888   888  888    .o  888\033[0m      Fedora KDE System Build Tool"
+    printf '%b\n' "\033[38;2;144;107;255m  d8(  888  888 . 888    .o  888   888  888    .o  888\033[0m      A Fedora KDE System Build Tool"
     printf '%b\n' "\033[38;2;128;86;255m  \`Y888\"\"8o \"888\" \`Y8bod8P' o888o o888o \`Y8bod8P' d888b\033[0m     by: crilp\n"
 }
 
@@ -39,6 +39,8 @@ on_exit() {
         echo "Closing terminal.  Please reopen it again."
         sleep 4
         exit 0
+    elif [ "$exit_code" -eq 4 ]; then
+        echo
     else
         echo "Script exited with an error.  Ran for ${SECONDS}."
     fi
@@ -54,40 +56,40 @@ while getopts ":hv-:" opt; do
     case "${opt}" in
     h)
         show_help
-        exit 0
+        exit 4
         ;;
     v)
         print_logo
         echo "  ver. $script_version"
-        exit 0
+        exit 4
         ;;
     -)
         case ${OPTARG} in
         help)
             show_help
-            exit 0
+            exit 4
             ;;
         version)
             print_logo
             echo "  ver. $script_version"
-            exit 0
+            exit 4
             ;;
         nolog)
             do_logging=false
             ;;
         *)
             echo "Unknown option: --$OPTARG" >&2
-            exit 1
+            exit 4
             ;;
         esac
         ;;
     :)
         echo "Missing argument for -$OPTARG" >&2
-        exit 1
+        exit 4
         ;;
     \?)
         echo "Unknown option: -$OPTARG" >&2
-        exit 1
+        exit 4
         ;;
     esac
 done
@@ -125,7 +127,7 @@ echo -e "  ver. $script_version\n"
 if [ "$EUID" -eq 0 ]; then
     echo "Do not run this script as root or with sudo, as it may have unintended consequences." >&2
     echo "Run it as a normal user instead." >&2
-    exit 1
+    exit 4
 fi
 
 # Set user home directory and validates by printing to terminal
@@ -161,7 +163,7 @@ read -r -a selected_tasks
 
 # Validate selected tasks
 if [[ ${#selected_tasks[@]} -eq 0 ]]; then
-    echo "No tasks selected.  Exiting..." >&2
+    echo "No tasks selected." >&2
     exit 1
 fi
 
