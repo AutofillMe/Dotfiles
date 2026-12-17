@@ -38,18 +38,32 @@ on_exit() {
         echo "Script completed.  Took ${SECONDS} seconds to complete."
         echo "Closing terminal.  Please reopen it again."
         sleep 4
-        exit 0
-    elif [ "$exit_code" -eq 4 ]; then
-        echo
+    elif [ "$exit_code" -eq 4 ] || [ "$exit_code" -eq 2 ]; then
+        :
     else
         echo "Script exited with an error.  Ran for ${SECONDS}." >&2
     fi
+
+    # Wait for tee and awk to finish and flush
+    if { true >&3; } 2>/dev/null; then
+        exec 1>&3 2>&4 3>&- 4>&-
+        wait
+    fi
+
+    if [ "$exit_code" -eq 0 ] || [ "$exit_code" -eq 3 ] || [ "$exit_code" -eq 4 ]; then
+        exit 0
+    elif [ "$exit_code" -eq 2 ]; then
+        exit 2
+    else
+        exit 1
+    fi
+
 }
 
 trap "echo 'Script interrupted. Exiting...'; sleep 1; exit 1" INT
 trap on_exit EXIT
 
-script_version="3.4.3"
+script_version="3.5.1"
 do_logging="all"
 
 while getopts ":hv-:" opt; do
@@ -64,7 +78,7 @@ while getopts ":hv-:" opt; do
         exit 4
         ;;
     -)
-        case ${OPTARG} in
+        case "${OPTARG}" in
         help)
             show_help
             exit 4
@@ -77,19 +91,23 @@ while getopts ":hv-:" opt; do
         do-logging=*)
             do_logging="${OPTARG#*=}"
             ;;
+        do-logging)
+            echo "Missing argument for --do-logging (use --do-logging=<opt>)" >&2
+            exit 2
+            ;;
         *)
             echo "Unknown option: --$OPTARG" >&2
-            exit 4
+            exit 2
             ;;
         esac
         ;;
     :)
         echo "Missing argument for -$OPTARG" >&2
-        exit 4
+        exit 2
         ;;
     \?)
         echo "Unknown option: -$OPTARG" >&2
-        exit 4
+        exit 2
         ;;
     esac
 done
@@ -98,14 +116,17 @@ shift $((OPTIND - 1))
 #--------------------------------------------------------------------------------------------------------
 # Set up logging
 #--------------------------------------------------------------------------------------------------------
-if ! [[ " $do_logging " =~ " none " ]] && ! [[ " $do_logging " =~ " all " ]] && ! [[ " $do_logging " =~ " err " ]]; then
-    echo "Unknown argument for --do-logging: $do_logging" >&2
-    exit 4
-fi
+case "$do_logging" in
+    all|err|none) ;;
+    *)
+        echo "Unknown argument for --do-logging: $do_logging" >&2
+        exit 2
+        ;;
+esac
 
-if ! [[ " $do_logging " =~ " none " ]]; then
+if [[ "$do_logging" != "none" ]]; then
     log_dir="$HOME/.cache/script-logs"
-    if ! [[ -d $log_dir ]]; then
+    if ! [[ -d "$log_dir" ]]; then
         mkdir -p "$log_dir"
     fi
     # Keep only the last 5 log files
@@ -115,7 +136,7 @@ if ! [[ " $do_logging " =~ " none " ]]; then
     log_file="$log_dir/$timestamp-$$.log"
     # Save original stdout/stderr for logging
     exec 3>&1 4>&2
-    if ! [[ " $do_logging " =~ " err " ]]; then
+    if [[ "$do_logging" == "all" ]]; then
         # Redirect stdout
         exec > >(tee >(awk '{ print strftime("[%Y-%m-%d %H:%M:%S]"), $0; fflush() }' >>"$log_file") >&3)
     fi
@@ -134,7 +155,7 @@ echo -e "  ver. $script_version\n"
 if [ "$EUID" -eq 0 ]; then
     echo "Do not run this script as root or with sudo, as it may have unintended consequences." >&2
     echo "Run it as a normal user instead." >&2
-    exit 4
+    exit 2
 fi
 
 # Set user home directory and validates by printing to terminal
