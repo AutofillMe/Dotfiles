@@ -5,7 +5,7 @@
 #----------------------------------------------------------
 
 utils_version() {
-    echo "utils.sh version 3.2"
+    echo "utils.sh version 3.3"
 }
 
 checkpoint() {
@@ -263,5 +263,8 @@ post_install_cleanup() {
     # Clear the autorun post_install
     sed -i '/post_install_cleanup/d' ~/.zshrc
 
-    exit 3
+    echo "Post install cleanup completed.  Took ${SECONDS} seconds to complete."
+    echo "Closing terminal.  Please reopen it again."
+    sleep 4
+    exit 0
 }

@@ -34,10 +34,6 @@ on_exit() {
 
     if [ "$exit_code" -eq 0 ]; then
         echo "Script completed.  Took ${SECONDS} seconds to complete."
-    elif [ "$exit_code" -eq 3 ]; then # Special case for post install to close term
-        echo "Script completed.  Took ${SECONDS} seconds to complete."
-        echo "Closing terminal.  Please reopen it again."
-        sleep 4
     elif [ "$exit_code" -eq 4 ] || [ "$exit_code" -eq 2 ]; then
         :
     else
@@ -50,7 +46,7 @@ on_exit() {
         wait
     fi
 
-    if [ "$exit_code" -eq 0 ] || [ "$exit_code" -eq 3 ] || [ "$exit_code" -eq 4 ]; then
+    if [ "$exit_code" -eq 0 ] || [ "$exit_code" -eq 4 ]; then
         exit 0
     elif [ "$exit_code" -eq 2 ]; then
         exit 2
@@ -63,7 +59,7 @@ on_exit() {
 trap "echo 'Script interrupted. Exiting...'; sleep 1; exit 1" INT
 trap on_exit EXIT
 
-script_version="3.5.1"
+script_version="3.5.2"
 do_logging="all"
 
 while getopts ":hv-:" opt; do
