@@ -19,9 +19,9 @@ require("tiny-code-action").setup {
         },
     },
 }
-vim.keymap.set({ "n", "x" }, "<leader>ca", function()
+vim.keymap.set({ "n", "x" }, "gra", function()
     require("tiny-code-action").code_action {}
-end, { desc = "[C]ode [A]ction" })
+end, { desc = "LSP: [G]oto Code [A]ction" })
 
 --  This function gets run when an LSP attaches to a particular buffer.
 --    That is to say, every time a new file is opened that is associated with
@@ -34,13 +34,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             mode = mode or "n"
             vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
         end
-
-        -- Rename the variable under your cursor.
-        map("grn", vim.lsp.buf.rename, "[R]e[n]ame")
-
-        -- Execute a code action, usually your cursor needs to be on top of an error
-        -- or a suggestion from your LSP for this to activate.
-        map("gra", vim.lsp.buf.code_action, "[G]oto Code [A]ction", { "n", "x" })
 
         -- WARN: This is not Goto Definition, this is Goto Declaration.
         --  For example, in C this would take you to the header.
@@ -129,8 +122,7 @@ local servers = {
                 end
             end
 
-            local current_settings = client.config.settings
-            client.config.settings.Lua = vim.tbl_deep_extend("force", current_settings.Lua, {
+            client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua or {}, {
                 runtime = {
                     version = "LuaJIT",
                     path = { "lua/?.lua", "lua/?/init.lua" },
@@ -161,16 +153,10 @@ require("mason-lspconfig").setup {
     automatic_enable = false,
 }
 
-local ensure_installed = vim.tbl_keys(servers)
-vim.list_extend(ensure_installed, tools)
-
+local ensure_installed = vim.list_extend(vim.tbl_keys(servers), tools)
 require("mason-tool-installer").setup {
     ensure_installed = ensure_installed,
 }
-
-vim.lsp.config("*", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(),
-})
 
 for name, server in pairs(servers) do
     vim.lsp.config(name, server)
