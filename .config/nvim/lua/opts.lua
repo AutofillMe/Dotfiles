@@ -74,7 +74,7 @@ vim.opt.splitkeep = "screen"
 
 -- Miscellaneous
 vim.opt.confirm = true
-vim.opt.completeopt = { "menu", "menuone", "noselect" }
+vim.opt.completeopt = { "menu", "menuone", "noselect", "fuzzy" }
 vim.opt.wildmenu = false
 vim.opt.wildoptions = ""
 
