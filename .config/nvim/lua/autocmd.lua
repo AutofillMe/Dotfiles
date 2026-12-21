@@ -24,6 +24,10 @@ vim.api.nvim_create_autocmd("OptionSet", {
                 "<cmd>diffget BASE<CR>",
                 { buffer = true, silent = true, desc = "Diffget [B]ASE (ancestor)" }
             )
+        else
+            pcall(vim.keymap.del, "n", "<leader>gl", { buffer = true })
+            pcall(vim.keymap.del, "n", "<leader>gr", { buffer = true })
+            pcall(vim.keymap.del, "n", "<leader>gb", { buffer = true })
         end
     end,
 })
@@ -32,7 +36,9 @@ vim.api.nvim_create_autocmd("OptionSet", {
 vim.api.nvim_create_autocmd({ "InsertEnter", "InsertLeave" }, {
     group = augroup,
     callback = function(ev)
-        vim.wo.relativenumber = ev.event == "InsertLeave"
+        if vim.wo.number then
+            vim.wo.relativenumber = ev.event == "InsertLeave"
+        end
     end,
 })
 
@@ -87,6 +93,7 @@ vim.api.nvim_create_user_command("DiffBuf", function()
 
     vim.cmd "vnew"
     local term_buf = vim.api.nvim_get_current_buf()
+    local term_win = vim.api.nvim_get_current_win()
     vim.fn.jobstart({ "delta", "--paging=never", file, tmp }, {
         term = true,
         on_exit = function()
@@ -95,17 +102,23 @@ vim.api.nvim_create_user_command("DiffBuf", function()
     })
 
     vim.bo[term_buf].bufhidden = "wipe"
-    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = term_buf, silent = true })
+    vim.wo[term_win].wrap = true
+    vim.wo[term_win].linebreak = true
+    vim.wo[term_win].number = false
+    vim.wo[term_win].relativenumber = false
+
+    vim.keymap.set("n", "q", vim.cmd.close, { buffer = term_buf, silent = true })
     vim.keymap.set("n", "w", function()
         vim.api.nvim_buf_call(orig_buf, function()
             vim.cmd "write"
         end)
-        vim.cmd "close"
+        vim.api.nvim_win_close(term_win, true)
     end, { buffer = term_buf, silent = true })
 end, { desc = "Diff current buf w/ original" })
 
 -- help me with better commit msgs and better diff
 vim.api.nvim_create_autocmd("FileType", {
+    group = augroup,
     pattern = "gitcommit",
     callback = function()
         local commit_win = vim.api.nvim_get_current_win()
@@ -122,7 +135,6 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.wo[diff_win].spell = false
         vim.wo[diff_win].number = false
         vim.wo[diff_win].relativenumber = false
-
 
         vim.api.nvim_set_current_win(commit_win)
 
@@ -239,19 +251,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
             end
             vim.cmd "TSUpdate"
             return
-        end
-    end,
-})
-
--- Use treesitter based folding when applicable
-vim.api.nvim_create_autocmd("FileType", {
-    group = augroup,
-    callback = function(args)
-        if pcall(vim.treesitter.start, args.buf) then
-            vim.wo[0][0].foldmethod = "expr"
-            vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-        else
-            vim.wo[0][0].foldmethod = "indent"
         end
     end,
 })

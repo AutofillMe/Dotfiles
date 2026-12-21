@@ -81,4 +81,4 @@ vim.opt.wildoptions = ""
 -- Folding
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
-vim.opt.foldmethod = "expr"
+vim.opt.foldmethod = "indent"

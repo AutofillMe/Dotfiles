@@ -30,6 +30,12 @@ local function treesitter_try_attach(buf, language)
     if has_indent_query then
         vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     end
+
+    local win = vim.fn.bufwinid(buf)
+    if win ~= -1 then
+        vim.wo[win][0].foldmethod = "expr"
+        vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end
 end
 
 local available_parsers = require("nvim-treesitter").get_available()
