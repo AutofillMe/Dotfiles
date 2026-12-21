@@ -25,6 +25,8 @@ show_help() {
     echo "                show help"
     echo "            -v [--version]"
     echo "                show version"
+    echo "            -r [--reboot]"
+    echo "                auto reboot after install"
     echo "            --do-logging=<opt>"
     echo "                opt: all(default), err, none"
 }
