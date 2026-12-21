@@ -24,7 +24,7 @@ require("mini.surround").setup()
 -- mini.pairs wrapper copied from Lazyvim
 local function mini_pairs(opts)
     local pairs = require "mini.pairs"
-    pairs.setup(opts)
+    pairs.setup(opts.default_opts)
 
     local open = pairs.open
 
@@ -39,27 +39,23 @@ local function mini_pairs(opts)
         if opts.smart_pairs then
             local _, count = line:gsub(vim.pesc(o), "")
             if o == c then
-                if count % 2 == 1 then
-                    return o
-                end
+                return count % 2 == 1 and o or open(pair, neigh_pattern)
             else
                 local _, count_close = line:gsub(vim.pesc(c), "")
-
-                if count_close > count then
-                    return o
-                end
+                return count_close > count and o or open(pair, neigh_pattern)
             end
         end
-
         return open(pair, neigh_pattern)
     end
 end
 
 mini_pairs {
-    modes = {
-        insert = true,
-        command = true,
-        terminal = false,
+    default_opts = {
+        modes = {
+            insert = true,
+            command = true,
+            terminal = false,
+        },
     },
     smart_pairs = true,
 }
