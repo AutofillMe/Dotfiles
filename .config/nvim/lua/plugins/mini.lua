@@ -34,7 +34,7 @@ local function balanced_pairs(opts)
         end
 
         local o, c = pair:sub(1, 1), pair:sub(2, 2)
-        local line = vim.api.nvim_get_current_line()
+        local line, _ = vim.api.nvim_get_current_line():gsub([[\.]], "")
 
         if opts.skip_unbalanced then
             local _, count = line:gsub(vim.pesc(o), "")
