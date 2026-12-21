@@ -22,7 +22,7 @@ require("mini.ai").setup {
 }
 require("mini.surround").setup()
 -- mini.pairs wrapper copied from Lazyvim
-local function balanced_pairs(opts)
+local function mini_pairs(opts)
     local pairs = require "mini.pairs"
     pairs.setup(opts)
 
@@ -36,7 +36,7 @@ local function balanced_pairs(opts)
         local o, c = pair:sub(1, 1), pair:sub(2, 2)
         local line, _ = vim.api.nvim_get_current_line():gsub([[\.]], "")
 
-        if opts.skip_unbalanced then
+        if opts.smart_pairs then
             local _, count = line:gsub(vim.pesc(o), "")
             if o == c then
                 if count % 2 == 1 then
@@ -55,13 +55,13 @@ local function balanced_pairs(opts)
     end
 end
 
-balanced_pairs {
+mini_pairs {
     modes = {
         insert = true,
         command = true,
         terminal = false,
     },
-    skip_unbalanced = true,
+    smart_pairs = true,
 }
 require("mini.cmdline").setup {
     autocomplete = {
