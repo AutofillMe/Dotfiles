@@ -39,7 +39,7 @@ require("modicator").setup()
 
 -- Better folds
 require("origami").setup {
-    autofold = {
+    autoFold = {
         enabled = false,
     },
 }
