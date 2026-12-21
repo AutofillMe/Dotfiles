@@ -1,7 +1,7 @@
 if vim.g.have_nerd_font then
-    require("mini.icons").setup()
+    require("mini.icons").setup {}
     -- Used for backwards compatibility with plugins that require `nvim-web-devicons` (e.g. telescope.nvim)
-    MiniIcons.mock_nvim_web_devicons()
+    require("mini.icons").mock_nvim_web_devicons()
 end
 require("mini.ai").setup {
     custom_textobjects = {
@@ -20,7 +20,7 @@ require("mini.ai").setup {
     },
     n_lines = 500,
 }
-require("mini.surround").setup()
+require("mini.surround").setup {}
 -- mini.pairs wrapper copied from Lazyvim
 local function mini_pairs(opts)
     local pairs = require "mini.pairs"
@@ -47,6 +47,25 @@ local function mini_pairs(opts)
         end
         return open(pair, neigh_pattern)
     end
+    
+    if opts.ft then
+        local group = vim.api.nvim_create_augroup("MiniPairsCustomFT", { clear = true })
+        for ft, rules in pairs(opts.ft) do
+            vim.api.nvim_create_autocmd("FileType", {
+                group = group,
+                pattern = ft,
+                callback = function()
+                    if rules.disable then
+                        vim.b.minipairs_disable = true
+                        return
+                    end
+                    for _, key in ipairs(rules.unmap or {}) do
+                        vim.keymap.set("i", key, key, { buffer = true })
+                    end
+                end,
+            })
+        end
+    end
 end
 
 mini_pairs {
@@ -58,11 +77,16 @@ mini_pairs {
         },
     },
     smart_pairs = true,
+    ft = {
+        markdown = { unmap = { "'" } },
+        text = { unmap = { "'" } },
+        gitcommit = { disable = true },
+    },
 }
 require("mini.cmdline").setup {
     autocomplete = {
         enable = false,
     },
 }
-require("mini.starter").setup()
-require("mini.comment").setup()
+require("mini.starter").setup {}
+require("mini.comment").setup {}
