@@ -21,14 +21,14 @@ require("mini.ai").setup {
     n_lines = 500,
 }
 require("mini.surround").setup {}
--- mini.pairs wrapper copied from Lazyvim
+-- mini.pairs wrapper heavily modified and copied from Lazyvim
 local function mini_pairs(opts)
-    local pairs = require "mini.pairs"
-    pairs.setup(opts.default_opts)
+    local mp = require "mini.pairs"
+    mp.setup(opts.default_opts)
 
-    local open = pairs.open
+    local open = mp.open
 
-    pairs.open = function(pair, neigh_pattern)
+    mp.open = function(pair, neigh_pattern)
         if vim.fn.getcmdline() ~= "" then
             return open(pair, neigh_pattern)
         end
