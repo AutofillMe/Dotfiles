@@ -42,36 +42,6 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "InsertLeave" }, {
     end,
 })
 
--- Quick vim.pack.update command
-vim.api.nvim_create_user_command("PackUpdate", function(opts)
-    if opts.args == "" then
-        vim.pack.update()
-    else
-        vim.pack.update { opts.args }
-    end
-end, {
-    nargs = "?",
-    complete = function()
-        return vim.tbl_map(function(plugin)
-            return plugin.spec.name
-        end, vim.pack.get())
-    end,
-    desc = "Update all plugins or a specific plugin",
-})
-
--- Quick vim.pack.del command
-vim.api.nvim_create_user_command("PackDel", function(opts)
-    vim.pack.del(opts.fargs)
-end, {
-    nargs = "+",
-    complete = function()
-        return vim.tbl_map(function(plugin)
-            return plugin.spec.name
-        end, vim.pack.get())
-    end,
-    desc = "Delete a specific plugin(s)",
-})
-
 -- Diff current buffer with prev saved version
 vim.api.nvim_create_user_command("DiffBuf", function()
     local orig_buf = vim.api.nvim_get_current_buf()
@@ -205,6 +175,36 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function()
         vim.hl.hl_op()
     end,
+})
+
+-- Quick vim.pack.update command
+vim.api.nvim_create_user_command("PackUpdate", function(opts)
+    if opts.args == "" then
+        vim.pack.update()
+    else
+        vim.pack.update { opts.args }
+    end
+end, {
+    nargs = "?",
+    complete = function()
+        return vim.tbl_map(function(plugin)
+            return plugin.spec.name
+        end, vim.pack.get())
+    end,
+    desc = "Update all plugins or a specific plugin",
+})
+
+-- Quick vim.pack.del command
+vim.api.nvim_create_user_command("PackDel", function(opts)
+    vim.pack.del(opts.fargs)
+end, {
+    nargs = "+",
+    complete = function()
+        return vim.tbl_map(function(plugin)
+            return plugin.spec.name
+        end, vim.pack.get())
+    end,
+    desc = "Delete a specific plugin(s)",
 })
 
 local function run_build(name, cmd, cwd)
