@@ -50,6 +50,9 @@ require("origami").setup {
     autoFold = {
         enabled = false,
     },
+    foldKeymaps = {
+        setup = false,
+    },
 }
 
 -- which-key
