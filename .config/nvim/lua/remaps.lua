@@ -44,8 +44,6 @@ map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Smart move line(s) down" })
 map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Smart move line(s) up" })
 map("x", "<Tab>", ">gv", { desc = "Indent selection" })
 map("x", "<S-Tab>", "<gv", { desc = "Unindent selection" })
-map("n", "n", "nzzzv", { desc = "Search stay centered next" })
-map("n", "N", "Nzzzv", { desc = "Search stay centered previous" })
 
 -- Paste without replace
 map("x", "p", [["_dP]], { desc = "Paste without replace" })
@@ -83,3 +81,15 @@ map("x", "<BS>", "in", { remap = true, desc = "Shrink treesitter selection" })
 
 -- diff current buffer against saved
 map("n", "<leader>rd", vim.cmd.DiffBuf, { desc = "[D]iff current buffer" })
+
+-- Toggle Stay Centered
+map("n", "<leader>tc", function()
+    vim.g.stay_centered = not vim.g.stay_centered
+
+    if vim.g.stay_centered and vim.bo.buftype == "" then
+        vim.b.last_line = vim.api.nvim_win_get_cursor(0)[1]
+        vim.cmd.normal({ "zz", bang = true })
+    end
+
+    vim.notify("Stay Centered: " .. (vim.g.stay_centered and "ON" or "OFF"), vim.log.levels.INFO)
+end, { desc = "[T]oggle Stay [C]entered" })

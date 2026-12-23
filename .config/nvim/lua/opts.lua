@@ -10,7 +10,9 @@ vim.g.loaded_node_provider = 0
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- Custom Opts
 vim.g.have_nerd_font = true
+vim.g.stay_centered = true
 
 -- Line numbers
 vim.opt.number = true
@@ -24,8 +26,8 @@ vim.opt.mouse = ""
 
 -- Indentation
 vim.opt.tabstop = 4
-vim.opt.softtabstop = -1 -- mirrors tabstop
 vim.opt.shiftwidth = 0 -- mirros tabstop
+vim.opt.softtabstop = -1 -- mirrors shiftwidth -> mirrors tabstop
 vim.opt.expandtab = true
 vim.opt.breakindent = true
 
