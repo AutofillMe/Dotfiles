@@ -19,7 +19,15 @@ require("treesj").setup {
 vim.keymap.set("n", "<leader>m", require("treesj").toggle, { desc = "Toggle treesj" })
 
 -- Indent markers
-require("ibl").setup()
+require("ibl").setup {
+    scope = {
+        include = {
+            node_type = {
+                lua = { "return_statement", "table_constructor" },
+            },
+        }
+    }
+}
 
 -- Todo comments
 require("todo-comments").setup { signs = false }
