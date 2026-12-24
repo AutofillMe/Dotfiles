@@ -81,15 +81,3 @@ map("x", "<BS>", "in", { remap = true, desc = "Shrink treesitter selection" })
 
 -- diff current buffer against saved
 map("n", "<leader>rd", vim.cmd.DiffBuf, { desc = "[D]iff current buffer" })
-
--- Toggle Stay Centered
-map("n", "<leader>tc", function()
-    vim.g.stay_centered = not vim.g.stay_centered
-
-    if vim.g.stay_centered and vim.bo.buftype == "" then
-        vim.b.last_line = vim.api.nvim_win_get_cursor(0)[1]
-        vim.cmd.normal({ "zz", bang = true })
-    end
-
-    vim.notify("Stay Centered: " .. (vim.g.stay_centered and "ON" or "OFF"), vim.log.levels.INFO)
-end, { desc = "[T]oggle Stay [C]entered" })

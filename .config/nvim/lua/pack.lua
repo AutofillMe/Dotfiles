@@ -55,6 +55,7 @@ vim.pack.add({
     gh "folke/which-key.nvim",
     gh "lewis6991/gitsigns.nvim",
     gh "brenoprata10/nvim-highlight-colors",
+    gh "AutofillMe/centered.nvim",
 
     -- treesitter and friends
     { src = gh "nvim-treesitter/nvim-treesitter", version = "main" },

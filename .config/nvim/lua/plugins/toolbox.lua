@@ -92,3 +92,6 @@ end, { desc = "[G]it Preview [H]unk" })
 
 -- Highlight colors
 require("nvim-highlight-colors").setup {}
+
+-- Stay centered on page
+require("centered").setup {}
