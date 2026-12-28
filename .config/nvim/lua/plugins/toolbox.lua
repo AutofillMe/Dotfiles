@@ -82,6 +82,9 @@ require("gitsigns").setup {
         delay = 500,
         ignore_whitespace = true,
     },
+    diff_opts = {
+        algorith = "histogram",
+    },
     on_attach = function(bufnr)
         local gitsigns = require "gitsigns"
         -- Navigation
