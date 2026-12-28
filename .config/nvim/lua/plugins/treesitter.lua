@@ -71,6 +71,31 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Text Objects
 require("nvim-treesitter-textobjects").setup {}
+local move = require("nvim-treesitter-textobjects.move")
+vim.keymap.set("n", "]f", function()
+    move.goto_next_start("@function.outer", "textobjects")
+end, { desc = "Next function" })
+vim.keymap.set("n", "[f", function()
+    move.goto_previous_start("@function.outer", "textobjects")
+end, { desc = "Previous function" })
+vim.keymap.set("n", "]F", function()
+    move.goto_next_end("@function.outer", "textobjects")
+end, { desc = "Next function (end)" })
+vim.keymap.set("n", "[F", function()
+    move.goto_previous_end("@function.outer", "textobjects")
+end, { desc = "Previous function (end)" })
+vim.keymap.set("n", "]c", function()
+    move.goto_next_start("@call.outer", "textobjects")
+end, { desc = "Next call" })
+vim.keymap.set("n", "[c", function()
+    move.goto_previous_start("@call.outer", "textobjects")
+end, { desc = "Previous call" })
+vim.keymap.set("n", "]C", function()
+    move.goto_next_end("@call.outer", "textobjects")
+end, { desc = "Next call (end)" })
+vim.keymap.set("n", "[C", function()
+    move.goto_previous_end("@call.outer", "textobjects")
+end, { desc = "Previous call (end)" })
 
 -- Treesitter Context
 require("treesitter-context").setup {

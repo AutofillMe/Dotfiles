@@ -73,7 +73,7 @@ require("which-key").setup {
         { "<leader>g", group = "[G]it" },
     },
 }
-vim.keymap.set("n", "<leader>rw", vim.cmd.WhichKey, { desc = "[W]hichkey all keymaps" })
+vim.keymap.set("n", "<leader>wk", vim.cmd.WhichKey, { desc = "[W]hichkey all keymaps" })
 
 -- gitsigns
 require("gitsigns").setup {
@@ -85,20 +85,20 @@ require("gitsigns").setup {
     on_attach = function(bufnr)
         local gitsigns = require "gitsigns"
         -- Navigation
-        vim.keymap.set("n", "]c", function()
+        vim.keymap.set("n", "]h", function()
             if vim.wo.diff then
-                vim.cmd.normal { "]c", bang = true }
+                vim.cmd.normal { "]h", bang = true }
             else
                 gitsigns.nav_hunk "next"
             end
-        end, { desc = "Jump to Next [C]hange", buf = bufnr })
-        vim.keymap.set("n", "[c", function()
+        end, { desc = "Jump to Next [H]unk", buf = bufnr })
+        vim.keymap.set("n", "[h", function()
             if vim.wo.diff then
-                vim.cmd.normal { "[c", bang = true }
+                vim.cmd.normal { "[h", bang = true }
             else
                 gitsigns.nav_hunk "prev"
             end
-        end, { desc = "Jump to Previous [C]hange", buf = bufnr })
+        end, { desc = "Jump to Previous [H]unk", buf = bufnr })
         vim.keymap.set(
             "n",
             "<leader>tb",
