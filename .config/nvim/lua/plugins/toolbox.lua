@@ -82,13 +82,30 @@ require("gitsigns").setup {
         delay = 500,
         ignore_whitespace = true,
     },
+    on_attach = function(bufnr)
+        -- Navigation
+        vim.keymap.set('n', ']c', function()
+            if vim.wo.diff then
+                vim.cmd.normal { ']c', bang = true }
+            else
+                gitsigns.nav_hunk 'next'
+            end
+        end, { desc = 'Jump to Next [C]hange', buf = bufnr })
+        vim.keymap.set('n', '[c', function()
+            if vim.wo.diff then
+                vim.cmd.normal { '[c', bang = true }
+            else
+                gitsigns.nav_hunk 'prev'
+            end
+        end, { desc = 'Jump to Previous [C]hange', buf = bufnr })
+        vim.keymap.set("n", "<leader>tb", function()
+            require("gitsigns").toggle_current_line_blame()
+        end, { desc = "[T]oggle Line [B]lame" })
+        vim.keymap.set("n", "<leader>gh", function()
+            require("gitsigns").preview_hunk()
+        end, { desc = "[G]it Preview [H]unk" })
+    end,
 }
-vim.keymap.set("n", "<leader>tb", function()
-    require("gitsigns").toggle_current_line_blame()
-end, { desc = "[T]oggle Line [B]lame" })
-vim.keymap.set("n", "<leader>gh", function()
-    require("gitsigns").preview_hunk()
-end, { desc = "[G]it Preview [H]unk" })
 
 -- Highlight colors
 require("nvim-highlight-colors").setup {}
