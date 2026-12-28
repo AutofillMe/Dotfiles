@@ -47,7 +47,7 @@ local function mini_pairs(opts)
         end
         return open(pair, neigh_pattern)
     end
-    
+
     if opts.ft then
         local group = vim.api.nvim_create_augroup("MiniPairsCustomFT", { clear = true })
         for ft, rules in pairs(opts.ft) do

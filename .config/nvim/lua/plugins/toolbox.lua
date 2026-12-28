@@ -25,8 +25,8 @@ require("ibl").setup {
             node_type = {
                 lua = { "return_statement", "table_constructor" },
             },
-        }
-    }
+        },
+    },
 }
 
 -- Todo comments
@@ -70,7 +70,7 @@ require("which-key").setup {
         { "<leader>r", group = "c[r]ilp Tools" },
         { "<leader>fd", group = "Telescope [D]AP" },
         { "<leader>p", group = "DA[P]" },
-        { "<leader>g", group  = "[G]it" },
+        { "<leader>g", group = "[G]it" },
     },
 }
 vim.keymap.set("n", "<leader>rw", vim.cmd.WhichKey, { desc = "[W]hichkey all keymaps" })
@@ -83,28 +83,35 @@ require("gitsigns").setup {
         ignore_whitespace = true,
     },
     on_attach = function(bufnr)
-        local gitsigns = require("gitsigns")
+        local gitsigns = require "gitsigns"
         -- Navigation
-        vim.keymap.set('n', ']c', function()
+        vim.keymap.set("n", "]c", function()
             if vim.wo.diff then
-                vim.cmd.normal { ']c', bang = true }
+                vim.cmd.normal { "]c", bang = true }
             else
-                gitsigns.nav_hunk 'next'
+                gitsigns.nav_hunk "next"
             end
-        end, { desc = 'Jump to Next [C]hange', buf = bufnr })
-        vim.keymap.set('n', '[c', function()
+        end, { desc = "Jump to Next [C]hange", buf = bufnr })
+        vim.keymap.set("n", "[c", function()
             if vim.wo.diff then
-                vim.cmd.normal { '[c', bang = true }
+                vim.cmd.normal { "[c", bang = true }
             else
-                gitsigns.nav_hunk 'prev'
+                gitsigns.nav_hunk "prev"
             end
-        end, { desc = 'Jump to Previous [C]hange', buf = bufnr })
-        vim.keymap.set("n", "<leader>tb", gitsigns.toggle_current_line_blame, { desc = "[T]oggle Line [B]lame", buf = bufnr })
+        end, { desc = "Jump to Previous [C]hange", buf = bufnr })
+        vim.keymap.set(
+            "n",
+            "<leader>tb",
+            gitsigns.toggle_current_line_blame,
+            { desc = "[T]oggle Line [B]lame", buf = bufnr }
+        )
         vim.keymap.set("n", "<leader>gh", gitsigns.preview_hunk, { desc = "[G]it Preview [H]unk", buf = bufnr })
-        vim.keymap.set('n', '<leader>gd', gitsigns.diffthis, { desc = '[D]iff Against Index', buf = bufnr })
-        vim.keymap.set('n', '<leader>gD', function() gitsigns.diffthis '~' end, { desc = '[D]iff Against Last Commit', buf = bufnr })
+        vim.keymap.set("n", "<leader>gd", gitsigns.diffthis, { desc = "[D]iff Against Index", buf = bufnr })
+        vim.keymap.set("n", "<leader>gD", function()
+            gitsigns.diffthis "~"
+        end, { desc = "[D]iff Against Last Commit", buf = bufnr })
         -- Text objects
-        vim.keymap.set({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'Textobject [I]nside [H]unk', buf = bufnr })
+        vim.keymap.set({ "o", "x" }, "ih", gitsigns.select_hunk, { desc = "Textobject [I]nside [H]unk", buf = bufnr })
     end,
 }
 
