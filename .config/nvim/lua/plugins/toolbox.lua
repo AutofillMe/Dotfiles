@@ -83,6 +83,7 @@ require("gitsigns").setup {
         ignore_whitespace = true,
     },
     on_attach = function(bufnr)
+        local gitsigns = require("gitsigns")
         -- Navigation
         vim.keymap.set('n', ']c', function()
             if vim.wo.diff then
@@ -98,12 +99,12 @@ require("gitsigns").setup {
                 gitsigns.nav_hunk 'prev'
             end
         end, { desc = 'Jump to Previous [C]hange', buf = bufnr })
-        vim.keymap.set("n", "<leader>tb", function()
-            require("gitsigns").toggle_current_line_blame()
-        end, { desc = "[T]oggle Line [B]lame" })
-        vim.keymap.set("n", "<leader>gh", function()
-            require("gitsigns").preview_hunk()
-        end, { desc = "[G]it Preview [H]unk" })
+        vim.keymap.set("n", "<leader>tb", gitsigns.toggle_current_line_blame, { desc = "[T]oggle Line [B]lame", buf = bufnr })
+        vim.keymap.set("n", "<leader>gh", gitsigns.preview_hunk, { desc = "[G]it Preview [H]unk", buf = bufnr })
+        vim.keymap.set('n', '<leader>gd', gitsigns.diffthis, { desc = '[D]iff Against Index', buf = bufnr })
+        vim.keymap.set('n', '<leader>gD', function() gitsigns.diffthis '~' end, { desc = '[D]iff Against Last Commit', buf = bufnr })
+        -- Text objects
+        vim.keymap.set({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'Textobject [I]nside [H]unk', buf = bufnr })
     end,
 }
 
